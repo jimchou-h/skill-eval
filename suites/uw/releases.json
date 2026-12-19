@@ -1,0 +1,39 @@
+{
+  "skill": "unified-dev-workflow",
+  "stable": "V0",
+  "candidate": "V6.1",
+  "versions": {
+    "V0": {
+      "files": {
+        "PROMPT.md": "72cd6014020f2b5226d3d579cb3bb7160ce890bb5c64ca1bb8e668ae2c9c5493",
+        "SKILL.md": "19d343a7dc88215e839156cdc8cea2f1caad81389b74f59370a6ca547878e2ef",
+        "test-prompts.json": "b005209e08bee77de0886a4168e3f7392d7d76a4cca9b8515639322d5a1a82ac",
+        "references/codex-dispatch.md": "5b4fab6279f3a387c1be69a0baf6dfb28fe390a96c1b6a0044d692bc132abb28",
+        "references/legacy-impact.md": "d26bbd893fd835099cf4a752b6958b58825a1afcb6242fea7378ad8e700fa4e8",
+        "references/ssot-and-artifacts.md": "717e55f7d6ad572dc027caeecccb3fe71a3a6b58b8ca89743698a7381153e799",
+        "references/task-progress.md": "d2890691f1f8fabe1b4e072b0b33fa14264b299359d4df548326c912e4527992",
+        "references/vertical-slice-and-tdd.md": "3202439638fa1bb4258642160396cafbc3766485122c6272b6b819c8b2f0de49",
+        "references/workflow-phases.md": "d3a643783f5026c30dbc165ff8785b4490f029207b1c39b74614ccda2e604d18"
+      },
+      "zip": "UW-V0.zip",
+      "zipRoot": "V0",
+      "sha256": "323c4fc238d1c0a3025bda1d939d7abdb230807576dc2030b488c192310713f7"
+    },
+    "V6.1": {
+      "files": {
+        "PROMPT.md": "ed2f7854f573f8db7c4cd56092e8dfc30c21507ffa21a46513edccfce269b284",
+        "SKILL.md": "168343cff2b1eeea52bdf39b71d914422576cb467aa398d1cf99b2efdbaab06a",
+        "test-prompts.json": "d8b93a59842ffdb64c43e4572dfd78c4f69f160535c2883109317508e7bb1ace",
+        "references/codex-dispatch.md": "2d7caeffb16412df6b8a1f96645e448466ec1b94c27023f515b063e2bc78a827",
+        "references/legacy-impact.md": "d26bbd893fd835099cf4a752b6958b58825a1afcb6242fea7378ad8e700fa4e8",
+        "references/ssot-and-artifacts.md": "717e55f7d6ad572dc027caeecccb3fe71a3a6b58b8ca89743698a7381153e799",
+        "references/task-progress.md": "73d116cb2aa7cd1d631355b29d22dd329469677929e7084da82b6d3377367160",
+        "references/vertical-slice-and-tdd.md": "3202439638fa1bb4258642160396cafbc3766485122c6272b6b819c8b2f0de49",
+        "references/workflow-phases.md": "37d06f70ff79bd5bf1848802fd02ed4f406707571df0c09fb5c3d468bd79184d"
+      },
+      "zip": "UW-V6.1.zip",
+      "zipRoot": "unified-dev-workflow",
+      "sha256": "17d16dc869083e4d8d3684dfb7f53c11c9a54e853590ae4d5742e679081bff23"
+    }
+  }
+}
