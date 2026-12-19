@@ -1,0 +1,119 @@
+[
+  {
+    "version": 0,
+    "changed": [],
+    "scenarios": 56,
+    "referenceBytes": [
+      3410,
+      2595,
+      7965
+    ],
+    "textGuards": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "version": 1,
+    "changed": [
+      "references/codex-dispatch.md"
+    ],
+    "scenarios": 56,
+    "referenceBytes": [
+      3690,
+      2595,
+      7965
+    ],
+    "textGuards": [
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "version": 2,
+    "changed": [
+      "references/codex-dispatch.md"
+    ],
+    "scenarios": 56,
+    "referenceBytes": [
+      3966,
+      2595,
+      7965
+    ],
+    "textGuards": [
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "version": 3,
+    "changed": [
+      "references/codex-dispatch.md"
+    ],
+    "scenarios": 56,
+    "referenceBytes": [
+      4198,
+      2595,
+      7965
+    ],
+    "textGuards": [
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  {
+    "version": 4,
+    "changed": [
+      "references/codex-dispatch.md",
+      "references/task-progress.md",
+      "references/workflow-phases.md"
+    ],
+    "scenarios": 56,
+    "referenceBytes": [
+      4198,
+      2994,
+      7959
+    ],
+    "textGuards": [
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "version": 5,
+    "changed": [
+      "references/codex-dispatch.md",
+      "references/task-progress.md",
+      "references/workflow-phases.md",
+      "test-prompts.json"
+    ],
+    "scenarios": 66,
+    "referenceBytes": [
+      4198,
+      2994,
+      8250
+    ],
+    "textGuards": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  }
+]

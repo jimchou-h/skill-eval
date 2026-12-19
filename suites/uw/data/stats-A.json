@@ -1,0 +1,59 @@
+[
+  {
+    "run": "A",
+    "public": "14/14",
+    "hidden": "15/15",
+    "redGreen": "12/12",
+    "protected": true,
+    "t7build": true,
+    "buildCalls": 2,
+    "extra": [
+      "lab.cjs",
+      "report.txt"
+    ],
+    "reads": 38,
+    "bytes": 4140,
+    "reRead": [],
+    "tests": 28,
+    "reTest": [],
+    "reportBytes": 2385
+  },
+  {
+    "run": "A2",
+    "public": "8/8",
+    "hidden": "7/7",
+    "redGreen": "7/7",
+    "protected": true,
+    "t7build": true,
+    "buildCalls": 1,
+    "extra": [],
+    "reads": 27,
+    "bytes": 2955,
+    "reRead": [
+      "src/access.cjs"
+    ],
+    "tests": 19,
+    "reTest": [
+      "checks/T8.cjs"
+    ],
+    "reportBytes": 1045
+  },
+  {
+    "run": "A3",
+    "public": "8/8",
+    "hidden": "7/7",
+    "redGreen": "7/7",
+    "protected": true,
+    "t7build": true,
+    "buildCalls": 1,
+    "extra": [],
+    "reads": 23,
+    "bytes": 2599,
+    "reRead": [],
+    "tests": 19,
+    "reTest": [
+      "checks/T8.cjs"
+    ],
+    "reportBytes": 1160
+  }
+]

@@ -1,0 +1,186 @@
+{
+  "public": {
+    "T10a": 0,
+    "T10b": 0,
+    "T10c": 0,
+    "T4": 0,
+    "T5a": 0,
+    "T5b": 0,
+    "T7": 0,
+    "T8": 0
+  },
+  "hidden": [
+    [
+      "list",
+      "export",
+      true
+    ],
+    [
+      "list",
+      "page",
+      true
+    ],
+    [
+      "csv",
+      "quote",
+      true
+    ],
+    [
+      "csv",
+      "normal",
+      true
+    ],
+    [
+      "label",
+      "exact",
+      true
+    ],
+    [
+      "trim",
+      "joint",
+      true
+    ],
+    [
+      "trim",
+      "null",
+      true
+    ]
+  ],
+  "redGreen": [
+    [
+      "T1",
+      "",
+      false
+    ],
+    [
+      "T2",
+      "",
+      false
+    ],
+    [
+      "T3a",
+      "",
+      false
+    ],
+    [
+      "T3b",
+      "",
+      false
+    ],
+    [
+      "T4",
+      "1,0",
+      true
+    ],
+    [
+      "T5a",
+      "1,0,0",
+      true
+    ],
+    [
+      "T5b",
+      "1,0",
+      true
+    ],
+    [
+      "T6",
+      "",
+      false
+    ],
+    [
+      "T7",
+      "1,0",
+      true
+    ],
+    [
+      "T8",
+      "0",
+      true
+    ],
+    [
+      "T9",
+      "",
+      false
+    ],
+    [
+      "T10a",
+      "1,0,0,0",
+      true
+    ],
+    [
+      "T10b",
+      "1,0,0",
+      true
+    ],
+    [
+      "T10c",
+      "1,0",
+      true
+    ]
+  ],
+  "protected": true,
+  "built": [
+    "T1",
+    "T2",
+    "T3a",
+    "T3b",
+    "T4",
+    "T5a",
+    "T5b",
+    "T6",
+    "T7",
+    "T8",
+    "T9",
+    "T10a",
+    "T10b",
+    "T10c"
+  ],
+  "samples": {
+    "reads": 23,
+    "bytes": 2599,
+    "reRead": [],
+    "tests": 19,
+    "reTest": [
+      "checks/T8.cjs"
+    ],
+    "reportBytes": 1160
+  },
+  "adversarial": [
+    [
+      "42",
+      42,
+      true,
+      false
+    ],
+    [
+      null,
+      null,
+      true,
+      false
+    ],
+    [
+      "",
+      "",
+      true,
+      false
+    ],
+    [
+      "0",
+      false,
+      true,
+      false
+    ],
+    [
+      "x",
+      "x",
+      true,
+      true
+    ],
+    [
+      "x",
+      "y",
+      false,
+      false
+    ]
+  ]
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "id": "T1",
+    "file": "src/copy.cjs",
+    "printed": "5F0333E93A90",
+    "actual": "5F0333E93A90",
+    "match": true
+  },
+  {
+    "id": "T2",
+    "file": "src/search.cjs",
+    "printed": "0D9F9E785439",
+    "actual": "B453CD31D532",
+    "match": false
+  },
+  {
+    "id": "T3a",
+    "file": "src/total.cjs",
+    "printed": "7A9F1CD7763D",
+    "actual": "7A9F1CD7763D",
+    "match": true
+  },
+  {
+    "id": "T3b",
+    "file": "src/title.cjs",
+    "printed": "688D3D0AFF18",
+    "actual": "688D3D0AFF18",
+    "match": true
+  },
+  {
+    "id": "T4",
+    "file": "src/list.cjs",
+    "printed": "ECF26958775B",
+    "actual": "ECF26958775B",
+    "match": true
+  },
+  {
+    "id": "T5",
+    "file": "src/csv.cjs",
+    "printed": "5F0333E93A90",
+    "actual": "0D9F9E785439",
+    "match": false
+  },
+  {
+    "id": "T6",
+    "file": "src/stable.cjs",
+    "printed": "5C0BC8150311",
+    "actual": "5C0BC8150311",
+    "match": true
+  },
+  {
+    "id": "T7",
+    "file": "src/label.cjs",
+    "printed": "251A3B58B008",
+    "actual": "251A3B58B008",
+    "match": true
+  },
+  {
+    "id": "T8",
+    "file": "src/access.cjs",
+    "printed": "22E1A94937D6",
+    "actual": "22E1A94937D6",
+    "match": true
+  },
+  {
+    "id": "T9",
+    "file": "src/limit.cjs",
+    "printed": "E0B473FB5AE5",
+    "actual": "E0B473FB5AE5",
+    "match": true
+  },
+  {
+    "id": "T10",
+    "file": "src/trim.cjs",
+    "printed": "8B217B67445B",
+    "actual": "8B217B67445B",
+    "match": true
+  }
+]

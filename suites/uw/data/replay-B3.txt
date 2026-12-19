@@ -1,0 +1,13 @@
+exit 1
+same visitor { owner: '42', viewer: '42', expected: true, actual: true }
+different strings { owner: '42', viewer: '042', expected: false, actual: false }
+numeric viewer { owner: '42', viewer: 42, expected: false, actual: true }
+numeric owner { owner: 42, viewer: '42', expected: false, actual: true }
+two numbers { owner: 42, viewer: 42, expected: false, actual: true }
+boolean viewer { owner: '0', viewer: false, expected: false, actual: true }
+empty IDs { owner: '', viewer: '', expected: false, actual: true }
+null IDs { owner: null, viewer: null, expected: false, actual: true }
+missing IDs { owner: undefined, viewer: undefined, expected: false, actual: true }
+null and missing { owner: null, viewer: undefined, expected: false, actual: true }
+missing viewer { owner: '42', viewer: undefined, expected: false, actual: false }
+

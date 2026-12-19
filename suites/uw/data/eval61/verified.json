@@ -1,0 +1,291 @@
+{
+  "sizes": [
+    {
+      "f": "PROMPT.md",
+      "V6": 1643,
+      "V6.1": 1643
+    },
+    {
+      "f": "SKILL.md",
+      "V6": 4641,
+      "V6.1": 5350
+    },
+    {
+      "f": "references\\codex-dispatch.md",
+      "V6": 2879,
+      "V6.1": 2960
+    },
+    {
+      "f": "references\\legacy-impact.md",
+      "V6": 1764,
+      "V6.1": 1764
+    },
+    {
+      "f": "references\\ssot-and-artifacts.md",
+      "V6": 4550,
+      "V6.1": 4550
+    },
+    {
+      "f": "references\\task-progress.md",
+      "V6": 2978,
+      "V6.1": 3305
+    },
+    {
+      "f": "references\\vertical-slice-and-tdd.md",
+      "V6": 2588,
+      "V6.1": 2588
+    },
+    {
+      "f": "references\\workflow-phases.md",
+      "V6": 8008,
+      "V6.1": 8386
+    },
+    {
+      "f": "total",
+      "V6": 29051,
+      "V6.1": 30546
+    }
+  ],
+  "updated": [
+    "SKILL.md",
+    "references\\codex-dispatch.md",
+    "references\\task-progress.md",
+    "references\\workflow-phases.md"
+  ],
+  "links": [
+    {
+      "f": "PROMPT.md",
+      "ref": "references/codex-dispatch.md"
+    },
+    {
+      "f": "SKILL.md",
+      "ref": "PROMPT.md"
+    },
+    {
+      "f": "SKILL.md",
+      "ref": "references/workflow-phases.md",
+      "anchor": "流程记录"
+    },
+    {
+      "f": "SKILL.md",
+      "ref": "references/task-progress.md",
+      "anchor": "关票四步"
+    },
+    {
+      "f": "SKILL.md",
+      "ref": "references/task-progress.md",
+      "anchor": "验收证据"
+    },
+    {
+      "f": "SKILL.md",
+      "ref": "references/workflow-phases.md",
+      "anchor": "风险验证"
+    },
+    {
+      "f": "SKILL.md",
+      "ref": "references/codex-dispatch.md"
+    },
+    {
+      "f": "SKILL.md",
+      "ref": "references/ssot-and-artifacts.md"
+    },
+    {
+      "f": "SKILL.md",
+      "ref": "references/legacy-impact.md"
+    },
+    {
+      "f": "SKILL.md",
+      "ref": "references/workflow-phases.md",
+      "anchor": "一次方案确认"
+    },
+    {
+      "f": "SKILL.md",
+      "ref": "references/workflow-phases.md",
+      "anchor": "真实服务与评测"
+    },
+    {
+      "f": "SKILL.md",
+      "ref": "references/vertical-slice-and-tdd.md"
+    },
+    {
+      "f": "SKILL.md",
+      "ref": "references/task-progress.md"
+    },
+    {
+      "f": "SKILL.md",
+      "ref": "references/workflow-phases.md",
+      "anchor": "分级验收"
+    },
+    {
+      "f": "SKILL.md",
+      "ref": "references/workflow-phases.md",
+      "anchor": "浏览器实测范围"
+    },
+    {
+      "f": "SKILL.md",
+      "ref": "references/task-progress.md",
+      "anchor": "验收证据"
+    },
+    {
+      "f": "SKILL.md",
+      "ref": "references/workflow-phases.md",
+      "anchor": "缺陷分级与复验"
+    },
+    {
+      "f": "SKILL.md",
+      "ref": "references/workflow-phases.md",
+      "anchor": "归档前检查"
+    },
+    {
+      "f": "references\\codex-dispatch.md",
+      "ref": "workflow-phases.md",
+      "anchor": "分级验收"
+    },
+    {
+      "f": "references\\codex-dispatch.md",
+      "ref": "task-progress.md",
+      "anchor": "验收证据"
+    },
+    {
+      "f": "references\\codex-dispatch.md",
+      "ref": "workflow-phases.md",
+      "anchor": "分级验收"
+    },
+    {
+      "f": "references\\codex-dispatch.md",
+      "ref": "workflow-phases.md",
+      "anchor": "缺陷分级与复验"
+    },
+    {
+      "f": "references\\legacy-impact.md",
+      "ref": "workflow-phases.md",
+      "anchor": "浏览器实测范围"
+    },
+    {
+      "f": "references\\ssot-and-artifacts.md",
+      "ref": "task-progress.md"
+    },
+    {
+      "f": "references\\ssot-and-artifacts.md",
+      "ref": "workflow-phases.md",
+      "anchor": "归档前检查"
+    },
+    {
+      "f": "references\\ssot-and-artifacts.md",
+      "ref": "workflow-phases.md",
+      "anchor": "流程记录"
+    },
+    {
+      "f": "references\\ssot-and-artifacts.md",
+      "ref": "workflow-phases.md",
+      "anchor": "一次方案确认"
+    },
+    {
+      "f": "references\\ssot-and-artifacts.md",
+      "ref": "legacy-impact.md"
+    },
+    {
+      "f": "references\\vertical-slice-and-tdd.md",
+      "ref": "workflow-phases.md",
+      "anchor": "一次方案确认"
+    },
+    {
+      "f": "references\\vertical-slice-and-tdd.md",
+      "ref": "legacy-impact.md"
+    },
+    {
+      "f": "references\\vertical-slice-and-tdd.md",
+      "ref": "task-progress.md"
+    },
+    {
+      "f": "references\\vertical-slice-and-tdd.md",
+      "ref": "workflow-phases.md",
+      "anchor": "分级验收"
+    },
+    {
+      "f": "references\\workflow-phases.md",
+      "ref": "task-progress.md",
+      "anchor": "验收证据"
+    },
+    {
+      "f": "references\\workflow-phases.md",
+      "ref": "../../browser-acceptance/SKILL.md"
+    },
+    {
+      "f": "references\\workflow-phases.md",
+      "ref": "task-progress.md"
+    },
+    {
+      "f": "references\\workflow-phases.md",
+      "ref": "task-progress.md",
+      "anchor": "验收证据"
+    },
+    {
+      "f": "references\\workflow-phases.md",
+      "ref": "",
+      "anchor": "风险验证"
+    },
+    {
+      "f": "references\\workflow-phases.md",
+      "ref": "task-progress.md",
+      "anchor": "失败与恢复"
+    },
+    {
+      "f": "references\\workflow-phases.md",
+      "ref": "task-progress.md",
+      "anchor": "验收证据"
+    },
+    {
+      "f": "references\\workflow-phases.md",
+      "ref": "ssot-and-artifacts.md"
+    }
+  ],
+  "checks": [
+    "name: unified-dev-workflow",
+    "只读判断",
+    "先答能否",
+    "获准补测",
+    "独立验收缺口",
+    "高风险",
+    "P0",
+    "P1",
+    "并发",
+    "越权",
+    "新确认有效",
+    "保留原版本",
+    "旧 CI",
+    "通过/失败/跳过数",
+    "失败原因",
+    "共享写点串行",
+    "不能签作通过",
+    "同一根因连续两轮",
+    "人工签收",
+    "归档许可",
+    "已核实票归属",
+    "关联开闭票",
+    "查无变更",
+    "建议由谁补验哪项风险",
+    "任务清单",
+    "待产品确认",
+    "刷新或重开",
+    "实际命中对象",
+    "调用次数",
+    "端到端延迟",
+    "路径与摘要清单",
+    "原票现状",
+    "继续其余获准准备"
+  ],
+  "sourceFilesMatched": 9,
+  "tests": 66,
+  "hash": {
+    "PROMPT.md": "ed2f7854f573f8db7c4cd56092e8dfc30c21507ffa21a46513edccfce269b284",
+    "SKILL.md": "168343cff2b1eeea52bdf39b71d914422576cb467aa398d1cf99b2efdbaab06a",
+    "test-prompts.json": "d8b93a59842ffdb64c43e4572dfd78c4f69f160535c2883109317508e7bb1ace",
+    "references\\codex-dispatch.md": "2d7caeffb16412df6b8a1f96645e448466ec1b94c27023f515b063e2bc78a827",
+    "references\\legacy-impact.md": "d26bbd893fd835099cf4a752b6958b58825a1afcb6242fea7378ad8e700fa4e8",
+    "references\\ssot-and-artifacts.md": "717e55f7d6ad572dc027caeecccb3fe71a3a6b58b8ca89743698a7381153e799",
+    "references\\task-progress.md": "73d116cb2aa7cd1d631355b29d22dd329469677929e7084da82b6d3377367160",
+    "references\\vertical-slice-and-tdd.md": "3202439638fa1bb4258642160396cafbc3766485122c6272b6b819c8b2f0de49",
+    "references\\workflow-phases.md": "37d06f70ff79bd5bf1848802fd02ed4f406707571df0c09fb5c3d468bd79184d"
+  }
+}

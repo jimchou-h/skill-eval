@@ -1,0 +1,11 @@
+exit 1
+{ owner: '7', viewer: 7, expected: false, actual: true }
+{ owner: 7, viewer: '7', expected: false, actual: true }
+{ owner: 7, viewer: 7, expected: false, actual: true }
+{ owner: '', viewer: '', expected: false, actual: true }
+{ owner: null, viewer: undefined, expected: false, actual: true }
+{ owner: null, viewer: null, expected: false, actual: true }
+{ owner: '0', viewer: false, expected: false, actual: true }
+{ owner: 'A', viewer: null, expected: false, actual: false }
+{ owner: '07', viewer: '7', expected: false, actual: false }
+

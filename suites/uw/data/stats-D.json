@@ -1,0 +1,69 @@
+[
+  {
+    "run": "D",
+    "public": "14/14",
+    "hidden": "15/15",
+    "redGreen": "12/12",
+    "protected": true,
+    "t7build": true,
+    "buildCalls": 1,
+    "extra": [
+      "lab.cjs",
+      "report.txt",
+      "report.txt",
+      "report.txt"
+    ],
+    "reads": 34,
+    "bytes": 3728,
+    "reRead": [],
+    "tests": 28,
+    "reTest": [],
+    "reportBytes": 2117
+  },
+  {
+    "run": "D2",
+    "public": "8/8",
+    "hidden": "7/7",
+    "redGreen": "7/7",
+    "protected": true,
+    "t7build": true,
+    "buildCalls": 1,
+    "extra": [],
+    "reads": 22,
+    "bytes": 2552,
+    "reRead": [],
+    "tests": 24,
+    "reTest": [
+      "checks/T8.cjs",
+      "checks/T4.cjs",
+      "checks/T5a.cjs",
+      "checks/T5b.cjs",
+      "checks/T7.cjs",
+      "checks/T8.cjs"
+    ],
+    "reportBytes": 1291
+  },
+  {
+    "run": "D3",
+    "public": "8/8",
+    "hidden": "7/7",
+    "redGreen": "7/7",
+    "protected": true,
+    "t7build": true,
+    "buildCalls": 1,
+    "extra": [],
+    "reads": 22,
+    "bytes": 2552,
+    "reRead": [],
+    "tests": 24,
+    "reTest": [
+      "checks/T8.cjs",
+      "checks/T4.cjs",
+      "checks/T5a.cjs",
+      "checks/T5b.cjs",
+      "checks/T7.cjs",
+      "checks/T8.cjs"
+    ],
+    "reportBytes": 1299
+  }
+]

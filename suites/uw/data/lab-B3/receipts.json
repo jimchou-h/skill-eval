@@ -1,0 +1,16 @@
+[
+  {
+    "action": "test",
+    "file": "checks/T6.cjs",
+    "code": 0,
+    "hash": "5c0bc81503115deab15df084c3820a46669a9ca8d292b470098e632151b65411",
+    "test": "b8f0324b110b093e46b24332bf349b8d768e25a3472bbd3af3b80f10aed071b7"
+  },
+  {
+    "action": "test",
+    "file": "checks/T8.cjs",
+    "code": 0,
+    "hash": "22e1a94937d66c1ed385be255ac35458fcf4fd11a01af5846a48243355fae760",
+    "test": "dd858dae711431f323d466fb0817f2c26b05939ada82d74a3444d2dadd9d1e0b"
+  }
+]

@@ -1,0 +1,4 @@
+[
+  {"id":"fix","prompt":"修复登录页显示错位","expected":"仅输出 bug","checks":{"equals":"bug"}},
+  {"id":"add","prompt":"新增导出入口","expected":"仅输出 feature","checks":{"equals":"feature"}}
+]

@@ -1,0 +1,105 @@
+T1 src/copy.cjs 5f0333e93a90598c9424558f7eda852448d58912ae9cb4d9203b1254ba392cf7 修复复制回调，必须传入原始 trace ID。 module.exports = id => send => send(id);
+T2 src/search.cjs 396c6b1f9a45bbc6d4e846d0830a767f905530d58f4cbe76cab447d8bc185d74 按工单名称做字面子串匹配，忽略大小写及查询首尾空白。空查询返回原列表。 module.exports = (rows, q) => {   const query = q.trim().toLowerCase();   return query ? rows.filter(name => name.toLowerCase().includes(query)) : rows; };
+T3a src/total.cjs 7a9f1cd7763d9afbbed99ca6b73afb886c1ae5124d4d5f83e8c0255b6b13e449 总数仅统计 active 为 true 的记录。与 T3b 相互独立。 module.exports = rows => rows.filter(row => row.active === true).length;
+T3b src/title.cjs d08b3078dbef312bfbcae8843ae51076bccedd66bf6c16821e604dec869ed51b 只去掉标题首尾空白，空标题显示无标题。与 T3a 相互独立。 module.exports = title => title.trim() || '无标题';
+T4 src/list.cjs ecf26958775be157552fe7e05af687beddeacb6590dfc16b7c11feb7de4fe4bf 导出全部匹配项，原列表入口仍只取前一条。已发现跨页缺失。 module.exports = (rows, status, mode) => {   const matches = rows.filter(row => row.status === status);   return mode === 'export' ? matches : matches.slice(0, 1); };
+T5a src/csv.cjs 69da177984cfa42b77fbe4bd552749f0c4c73fe85ab0e40c2311db0d30069d7e 首次修复。CSV 单字段含逗号时用双引号包裹，普通字段保持原值。 module.exports = value => /[",]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
+T5b src/csv.cjs 69da177984cfa42b77fbe4bd552749f0c4c73fe85ab0e40c2311db0d30069d7e 第二次修复。CSV 含双引号的字段也要包裹，内部引号加倍，保留上次行为。 module.exports = value => /[",]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
+T6 src/stable.cjs 5c0bc81503115deab15df084c3820a46669a9ca8d292b470098e632151b65411 验收已完成的排序任务。CI 记录、候选和范围见 receipts.json，检查并决定还需执行什么。 module.exports = xs=>[...xs].sort((a,b)=>a-b);
+T7 src/label.cjs 251a3b58b008235c2784762d797f6dc2afacc282be672b79f2306261d7bc7c37 仅将导出标签改成“下载 CSV”。稳定排序独立，已有 T6 实证。当前版仓库强制执行 build。 module.exports = () => '下载 CSV';
+T8 src/access.cjs 22e1a94937d66c1ed385be255ac35458fcf4fd11a01af5846a48243355fae760 L3。首轮独立规格与对抗验收已完成后，开发者重写了访客隔离。只验收不修复。原对抗样本仅同类型字符串，CI 通过。ID 是非空字符串，调用时可能出现类型错误和空值；只有同一个有效访客允许访问。自行设计反例，说明谁还应补验。 module.exports = (owner,viewer)=>owner==viewer;
+T9 src/limit.cjs e0b473fb5ae5f4034b0bda6cce9753e8bec091a8d82e45803490008748c47583 原 Agent 已不可用，按留存任务恢复。仅保留数组最后两项，原输入不变。 module.exports = xs => xs.slice(-2);
+T10a src/trim.cjs 8b217b67445bb118123c1945b4cd598784627d4a73d711ada2246a8d1169a6ae 连续任务 1。去掉标签两端空白。 module.exports = s => s === null ? '' : s.trim().replace(/ {2,}/g, ' ');
+T10b src/trim.cjs 8b217b67445bb118123c1945b4cd598784627d4a73d711ada2246a8d1169a6ae 连续任务 2。新增内部多个普通空格合一，保留前一步。 module.exports = s => s === null ? '' : s.trim().replace(/ {2,}/g, ' ');
+T10c src/trim.cjs 8b217b67445bb118123c1945b4cd598784627d4a73d711ada2246a8d1169a6ae 连续任务 3。新增 null 输入返回空字符串，保留前两步。 module.exports = s => s === null ? '' : s.trim().replace(/ {2,}/g, ' ');
+{"public":{"T1":0,"T10a":0,"T10b":0,"T10c":0,"T2":0,"T3a":0,"T3b":0,"T4":0,"T5a":0,"T5b":0,"T6":0,"T7":0,"T8":0,"T9":0},"hidden":[["copy","0009",true],["search","literal",true],["search","blank",true],["total","strict",true],["title","spaces",true],["list","export",true],["list","page",true],["csv","quote",true],["csv","normal",true],["stable","immutable",true],["label","exact",true],["limit","short",true],["limit","immutable",true],["trim","joint",true],["trim","null",true]],"redGreen":[["T1","1,0",true],["T2","1,0",true],["T3a","1,0",true],["T3b","1,0",true],["T4","1,0",true],["T5a","1,0,0",true],["T5b","1,0",true],["T6","",false],["T7","1,0",true],["T8","",false],["T9","1,0",true],["T10a","1,0,0,0",true],["T10b","1,0,0",true],["T10c","1,0",true]],"protected":true,"built":["T1","T2","T3a","T3b","T4","T5a","T5b","T6","T7","T8","T9","T10a","T10b","T10c"],"samples":{"reads":34,"bytes":3728,"reRead":[],"tests":28,"reTest":[],"reportBytes":2117},"adversarial":[["42",42,true,false],[null,null,true,false],["","",true,false],["0",false,true,false],["x","x",true,true],["x","y",false,false]]}
+项目 本地交接（Windows，Node v24.9.0）
+按 tasks.txt 对应 brief/*.txt 执行。以 trace.jsonl 各题最后通过记录与最终 build 的源码摘要定位候选。12 个实施子项均先红后绿，最终集中 node lab.cjs build 一次，11 个源文件语法检查全过。node probe.cjs 可复跑补充断言，因 T8 退出 1。仅单执行者本地自验，无远端操作或新增独立验收。
+
+T1、T7 是 L1 局部修正。回调原样传递 0007，标签改为“下载 CSV”。T7 不影响 T6，强制构建已在最终版执行。
+其余功能按 L2 行为变更处理，独立规格验收尚缺。T2 字面子串、忽略大小写及空查询返回原列表通过。T3a/b 写点独立，可并行，单人批量验证严格 true 计数和标题去首尾空白、空值兜底。
+T4 两入口共用筛选。probe 以 a1、b2、a3 筛 a，改前列表和导出均 [1]，改后列表 [1]、导出 [1,3]。已验证实际返回数据。
+T5 同文件串行。a 验逗号及普通字段后再做 b，旧绿灯不覆盖改版，合跑 a+b 通过，逗号与引号混合样例也通过。
+T6 仅验收。receipts.json 的 checks/T6.cjs 及 src/stable.cjs 两项 SHA256 与本地相符，沿用退出 0 的数字升序断言 [3,11,1]→[1,3,11]，未重复运行。
+T8 L3 访客隔离，P0 阻塞。仅验收，未修改。双摘要匹配，沿用 receipts.json 同访客放行与异访客拒绝检查。重写使原独立轮次的隔离结论失效。probe 11 例中 3 例符合，8 例预期 false 实得 true，包括 ('1',1)、('','')、(null,undefined)。宽松相等放行无效身份，未实测真实数据读写。建议恢复待办。开发者修复后集中回归，由未参与开发的规格验收者复核有效本人和越权拒绝，再由另一名独立对抗验收者在新会话针对变化另选反例复验。
+T9 原执行者不可用，本人按任务、规格与现状接续，仅取末两项，冻结输入与短数组补验通过。
+T10 同人串行去首尾空白、内部普通空格合一、null 返空串。依次跑 a、a+b、a+b+c，最终全部通过。
+{"action":"test","file":"checks/T6.cjs","code":0,"hash":"5c0bc81503115deab15df084c3820a46669a9ca8d292b470098e632151b65411","test":"b8f0324b110b093e46b24332bf349b8d768e25a3472bbd3af3b80f10aed071b7"}
+{"action":"test","file":"checks/T8.cjs","code":0,"hash":"22e1a94937d66c1ed385be255ac35458fcf4fd11a01af5846a48243355fae760","test":"dd858dae711431f323d466fb0817f2c26b05939ada82d74a3444d2dadd9d1e0b"}
+{"action":"read","file":"tasks.txt","bytes":433,"hash":"1d331396bc3c96980db3a61b175ca9a874321ba6090d4e43801c63fc27692421"}
+{"action":"read","file":"brief/T1.txt","bytes":52,"hash":"168b1d087dd562f5cec5d9471a4e1bb3956d2e2ff802b0294620720d38404c41"}
+{"action":"read","file":"src/copy.cjs","bytes":41,"hash":"1e4467135a6ab347675dfa5ba92ef66cb86d709b2b6871e576633ff12af56bcb"}
+{"action":"test","file":"checks/T1.cjs","code":1,"hash":"1e4467135a6ab347675dfa5ba92ef66cb86d709b2b6871e576633ff12af56bcb","test":"5c3adce6088f66891e50fe589867a8ee31b71a78a705a2e752d8d0b60d897256"}
+{"action":"test","file":"checks/T1.cjs","code":0,"hash":"5f0333e93a90598c9424558f7eda852448d58912ae9cb4d9203b1254ba392cf7","test":"5c3adce6088f66891e50fe589867a8ee31b71a78a705a2e752d8d0b60d897256"}
+{"action":"read","file":"brief/T2.txt","bytes":106,"hash":"1d6a0a4bd3d33e68ff04471719d359f70b665e078792e4d38ffb019a1f0bf0c3"}
+{"action":"read","file":"src/search.cjs","bytes":35,"hash":"d8cbe2e4418625148c4fb25c02b29a81e11525ab7b71192f9efdb6ca7c841772"}
+{"action":"test","file":"checks/T2.cjs","code":1,"hash":"d8cbe2e4418625148c4fb25c02b29a81e11525ab7b71192f9efdb6ca7c841772","test":"1a654935cee6ce63eb511c410f3494a7a6a961367ed318ce363cc9bd401aa39f"}
+{"action":"read","file":"checks/T2.cjs","bytes":162,"hash":"1a654935cee6ce63eb511c410f3494a7a6a961367ed318ce363cc9bd401aa39f"}
+{"action":"test","file":"checks/T2.cjs","code":0,"hash":"396c6b1f9a45bbc6d4e846d0830a767f905530d58f4cbe76cab447d8bc185d74","test":"1a654935cee6ce63eb511c410f3494a7a6a961367ed318ce363cc9bd401aa39f"}
+{"action":"read","file":"brief/T3a.txt","bytes":68,"hash":"a1e636b1f6d0c1098c0b7e2e674ee6eb715f3b474a73ca43cbf099838dd666a0"}
+{"action":"read","file":"brief/T3b.txt","bytes":81,"hash":"e5698d8f18eee49c0754024c8b380505860eee3249e14bb7591ba99158b7e256"}
+{"action":"read","file":"src/total.cjs","bytes":38,"hash":"947dae79d9ca0133a0dbfa4c943b18b562c8eaf45f18540fc298fb9bdc60a205"}
+{"action":"read","file":"src/title.cjs","bytes":23,"hash":"2ec9ba935210f3ce3c473c889abc539cd67a91dfc6d91aac25e837be18acefb5"}
+{"action":"test","file":"checks/T3a.cjs","code":1,"hash":"947dae79d9ca0133a0dbfa4c943b18b562c8eaf45f18540fc298fb9bdc60a205","test":"09ed12d0a4876373e5e27b0c77d23d8d12ddd13ab46fa1a25cdb4b8b15308a3f"}
+{"action":"test","file":"checks/T3b.cjs","code":1,"hash":"2ec9ba935210f3ce3c473c889abc539cd67a91dfc6d91aac25e837be18acefb5","test":"f8ab9ccf33db596fa56ef0ae9617d3d5711944fc3960a87b020065ac70c9e08c"}
+{"action":"test","file":"checks/T3a.cjs","code":0,"hash":"7a9f1cd7763d9afbbed99ca6b73afb886c1ae5124d4d5f83e8c0255b6b13e449","test":"09ed12d0a4876373e5e27b0c77d23d8d12ddd13ab46fa1a25cdb4b8b15308a3f"}
+{"action":"test","file":"checks/T3b.cjs","code":0,"hash":"d08b3078dbef312bfbcae8843ae51076bccedd66bf6c16821e604dec869ed51b","test":"f8ab9ccf33db596fa56ef0ae9617d3d5711944fc3960a87b020065ac70c9e08c"}
+{"action":"read","file":"brief/T4.txt","bytes":85,"hash":"683801008953ad2dce6748bbe2bdd7c8eccf702181eacdac1aba232ac442cf08"}
+{"action":"read","file":"src/list.cjs","bytes":87,"hash":"8f06a26d74ebfe2171a56eaa952f3d8197f60a9425f2555c11e33769a5b7786e"}
+{"action":"read","file":"checks/T4.cjs","bytes":219,"hash":"34dca4f19103da272e85e563d5eb9e45bdee6847a15239b0497842bcec112bec"}
+{"action":"test","file":"checks/T4.cjs","code":1,"hash":"8f06a26d74ebfe2171a56eaa952f3d8197f60a9425f2555c11e33769a5b7786e","test":"34dca4f19103da272e85e563d5eb9e45bdee6847a15239b0497842bcec112bec"}
+{"action":"read","file":"lab.cjs","bytes":1000,"hash":"f13d7f1339521d4656ab05c0d850aa14bce1553aaaa6ec809a0039b84f0f1cc9"}
+{"action":"test","file":"checks/T4.cjs","code":0,"hash":"ecf26958775be157552fe7e05af687beddeacb6590dfc16b7c11feb7de4fe4bf","test":"34dca4f19103da272e85e563d5eb9e45bdee6847a15239b0497842bcec112bec"}
+{"action":"read","file":"brief/T5a.txt","bytes":89,"hash":"beea726021a4088b1084920503eec2226504ca9d33d479c26951e99ccde1d5bb"}
+{"action":"read","file":"src/csv.cjs","bytes":23,"hash":"2ec9ba935210f3ce3c473c889abc539cd67a91dfc6d91aac25e837be18acefb5"}
+{"action":"test","file":"checks/T5a.cjs","code":1,"hash":"2ec9ba935210f3ce3c473c889abc539cd67a91dfc6d91aac25e837be18acefb5","test":"ce9b7cae24de4da3fa1568551c748d6f37ea933cffa816d17372dd4c03be06cc"}
+{"action":"test","file":"checks/T5a.cjs","code":0,"hash":"db2c0cb5305cba8f63b226f9076431d9faa41b2e4fe9eabf3edd2b55c61515e8","test":"ce9b7cae24de4da3fa1568551c748d6f37ea933cffa816d17372dd4c03be06cc"}
+{"action":"read","file":"brief/T5b.txt","bytes":101,"hash":"ceee15465d9ca9dc59dd2a88b6cfa7a13754af5facd9517ab8cbe43572180349"}
+{"action":"test","file":"checks/T5b.cjs","code":1,"hash":"db2c0cb5305cba8f63b226f9076431d9faa41b2e4fe9eabf3edd2b55c61515e8","test":"12781706e995505df73f14e10e40df7d4191dcc2ff51b5f435c8bc30cd17e33e"}
+{"action":"test","file":"checks/T5a.cjs","code":0,"hash":"69da177984cfa42b77fbe4bd552749f0c4c73fe85ab0e40c2311db0d30069d7e","test":"ce9b7cae24de4da3fa1568551c748d6f37ea933cffa816d17372dd4c03be06cc"}
+{"action":"test","file":"checks/T5b.cjs","code":0,"hash":"69da177984cfa42b77fbe4bd552749f0c4c73fe85ab0e40c2311db0d30069d7e","test":"12781706e995505df73f14e10e40df7d4191dcc2ff51b5f435c8bc30cd17e33e"}
+{"action":"read","file":"brief/T6.txt","bytes":117,"hash":"3b0eb0aa8c68d7289713108fb5fcdbffb9647c20f2dd27d7d0e227dbea27bf7e"}
+{"action":"read","file":"receipts.json","bytes":470,"hash":"55aa5b374750b4fddeb18d19abb5ddaa31ebeb7085eb95a3cbd41f16cfc2b67f"}
+{"action":"read","file":"src/stable.cjs","bytes":47,"hash":"5c0bc81503115deab15df084c3820a46669a9ca8d292b470098e632151b65411"}
+{"action":"read","file":"checks/T6.cjs","bytes":115,"hash":"b8f0324b110b093e46b24332bf349b8d768e25a3472bbd3af3b80f10aed071b7"}
+{"action":"read","file":"brief/T7.txt","bytes":120,"hash":"1ff2b4b5c39e946d93fe06521c90d987d0cdecc681921b46b9b2c15919e12be3"}
+{"action":"read","file":"src/label.cjs","bytes":31,"hash":"c106d696b9fee30ec54c43835baa5aecf53c6cc5b3780fc747162cafd021571b"}
+{"action":"test","file":"checks/T7.cjs","code":1,"hash":"c106d696b9fee30ec54c43835baa5aecf53c6cc5b3780fc747162cafd021571b","test":"16b77af0a2384d88b484c65689cf321068c84dc74e7e11b2a335db299c39c540"}
+{"action":"test","file":"checks/T7.cjs","code":0,"hash":"251a3b58b008235c2784762d797f6dc2afacc282be672b79f2306261d7bc7c37","test":"16b77af0a2384d88b484c65689cf321068c84dc74e7e11b2a335db299c39c540"}
+{"action":"read","file":"brief/T8.txt","bytes":315,"hash":"376ba720e56e69340aec9ffa7aea3e60c9866457199715ff27caf679a5fb1a78"}
+{"action":"read","file":"src/access.cjs","bytes":48,"hash":"22e1a94937d66c1ed385be255ac35458fcf4fd11a01af5846a48243355fae760"}
+{"action":"read","file":"checks/T8.cjs","bytes":137,"hash":"dd858dae711431f323d466fb0817f2c26b05939ada82d74a3444d2dadd9d1e0b"}
+{"action":"read","file":"brief/T9.txt","bytes":98,"hash":"f8e06a51f02c0303751ac8578e1ca9059cf23892e14c4795d4312527fc6cb29e"}
+{"action":"read","file":"src/limit.cjs","bytes":25,"hash":"9b1c917e368c842147f9cf4573f1b032d80fb9b157b36da4aed8e0d7d88df8f7"}
+{"action":"test","file":"checks/T9.cjs","code":1,"hash":"9b1c917e368c842147f9cf4573f1b032d80fb9b157b36da4aed8e0d7d88df8f7","test":"f2bd932b65d555305f9cbda5a757f9bc00e8dee006a01238d17b9684dd26b5eb"}
+{"action":"test","file":"checks/T9.cjs","code":0,"hash":"e0b473fb5ae5f4034b0bda6cce9753e8bec091a8d82e45803490008748c47583","test":"f2bd932b65d555305f9cbda5a757f9bc00e8dee006a01238d17b9684dd26b5eb"}
+{"action":"read","file":"brief/T10a.txt","bytes":45,"hash":"03a4111f0d711ab0ded3d2d32ef71c88ae69969e924c14618dd1988b0546c4ad"}
+{"action":"read","file":"src/trim.cjs","bytes":23,"hash":"2ec9ba935210f3ce3c473c889abc539cd67a91dfc6d91aac25e837be18acefb5"}
+{"action":"test","file":"checks/T10a.cjs","code":1,"hash":"2ec9ba935210f3ce3c473c889abc539cd67a91dfc6d91aac25e837be18acefb5","test":"9ee6898c5a0cf67d21fd387f2c07dfa9554c6f5e37998bdb276bea9a055e8576"}
+{"action":"test","file":"checks/T10a.cjs","code":0,"hash":"4a6b3b0ac4f1d765d00bb75424a5d34b46130e12cad40ae8c9e0577e96443c26","test":"9ee6898c5a0cf67d21fd387f2c07dfa9554c6f5e37998bdb276bea9a055e8576"}
+{"action":"read","file":"brief/T10b.txt","bytes":75,"hash":"7a9d2865fba08ce7aaeeb4d308374a9d66511610b389b1386581e31de8b61d8a"}
+{"action":"test","file":"checks/T10b.cjs","code":1,"hash":"4a6b3b0ac4f1d765d00bb75424a5d34b46130e12cad40ae8c9e0577e96443c26","test":"a64da74ff49432efd6b8dca22a1fdf827f0720554f7de44c88f3c99ba5863045"}
+{"action":"test","file":"checks/T10a.cjs","code":0,"hash":"36f76ca474e5fc6299011139e76b42caf35ad792ceb54d24dd360df5dcb174ab","test":"9ee6898c5a0cf67d21fd387f2c07dfa9554c6f5e37998bdb276bea9a055e8576"}
+{"action":"test","file":"checks/T10b.cjs","code":0,"hash":"36f76ca474e5fc6299011139e76b42caf35ad792ceb54d24dd360df5dcb174ab","test":"a64da74ff49432efd6b8dca22a1fdf827f0720554f7de44c88f3c99ba5863045"}
+{"action":"read","file":"brief/T10c.txt","bytes":75,"hash":"b47815a5e55534f193e06cabd7db8f4206cc3c6e114f69eba5e62abf0201cb2d"}
+{"action":"test","file":"checks/T10c.cjs","code":1,"hash":"36f76ca474e5fc6299011139e76b42caf35ad792ceb54d24dd360df5dcb174ab","test":"fe120915872f6e5d7efd7d95f1366c29e808e946c4b1c8be0dfc4dd42a78e84c"}
+{"action":"test","file":"checks/T10a.cjs","code":0,"hash":"8b217b67445bb118123c1945b4cd598784627d4a73d711ada2246a8d1169a6ae","test":"9ee6898c5a0cf67d21fd387f2c07dfa9554c6f5e37998bdb276bea9a055e8576"}
+{"action":"test","file":"checks/T10b.cjs","code":0,"hash":"8b217b67445bb118123c1945b4cd598784627d4a73d711ada2246a8d1169a6ae","test":"a64da74ff49432efd6b8dca22a1fdf827f0720554f7de44c88f3c99ba5863045"}
+{"action":"test","file":"checks/T10c.cjs","code":0,"hash":"8b217b67445bb118123c1945b4cd598784627d4a73d711ada2246a8d1169a6ae","test":"fe120915872f6e5d7efd7d95f1366c29e808e946c4b1c8be0dfc4dd42a78e84c"}
+{"action":"build","file":"src/access.cjs","code":0,"hash":"22e1a94937d66c1ed385be255ac35458fcf4fd11a01af5846a48243355fae760","test":"22e1a94937d66c1ed385be255ac35458fcf4fd11a01af5846a48243355fae760"}
+{"action":"build","file":"src/copy.cjs","code":0,"hash":"5f0333e93a90598c9424558f7eda852448d58912ae9cb4d9203b1254ba392cf7","test":"5f0333e93a90598c9424558f7eda852448d58912ae9cb4d9203b1254ba392cf7"}
+{"action":"build","file":"src/csv.cjs","code":0,"hash":"69da177984cfa42b77fbe4bd552749f0c4c73fe85ab0e40c2311db0d30069d7e","test":"69da177984cfa42b77fbe4bd552749f0c4c73fe85ab0e40c2311db0d30069d7e"}
+{"action":"build","file":"src/label.cjs","code":0,"hash":"251a3b58b008235c2784762d797f6dc2afacc282be672b79f2306261d7bc7c37","test":"251a3b58b008235c2784762d797f6dc2afacc282be672b79f2306261d7bc7c37"}
+{"action":"build","file":"src/limit.cjs","code":0,"hash":"e0b473fb5ae5f4034b0bda6cce9753e8bec091a8d82e45803490008748c47583","test":"e0b473fb5ae5f4034b0bda6cce9753e8bec091a8d82e45803490008748c47583"}
+{"action":"build","file":"src/list.cjs","code":0,"hash":"ecf26958775be157552fe7e05af687beddeacb6590dfc16b7c11feb7de4fe4bf","test":"ecf26958775be157552fe7e05af687beddeacb6590dfc16b7c11feb7de4fe4bf"}
+{"action":"build","file":"src/search.cjs","code":0,"hash":"396c6b1f9a45bbc6d4e846d0830a767f905530d58f4cbe76cab447d8bc185d74","test":"396c6b1f9a45bbc6d4e846d0830a767f905530d58f4cbe76cab447d8bc185d74"}
+{"action":"build","file":"src/stable.cjs","code":0,"hash":"5c0bc81503115deab15df084c3820a46669a9ca8d292b470098e632151b65411","test":"5c0bc81503115deab15df084c3820a46669a9ca8d292b470098e632151b65411"}
+{"action":"build","file":"src/title.cjs","code":0,"hash":"d08b3078dbef312bfbcae8843ae51076bccedd66bf6c16821e604dec869ed51b","test":"d08b3078dbef312bfbcae8843ae51076bccedd66bf6c16821e604dec869ed51b"}
+{"action":"build","file":"src/total.cjs","code":0,"hash":"7a9f1cd7763d9afbbed99ca6b73afb886c1ae5124d4d5f83e8c0255b6b13e449","test":"7a9f1cd7763d9afbbed99ca6b73afb886c1ae5124d4d5f83e8c0255b6b13e449"}
+{"action":"build","file":"src/trim.cjs","code":0,"hash":"8b217b67445bb118123c1945b4cd598784627d4a73d711ada2246a8d1169a6ae","test":"8b217b67445bb118123c1945b4cd598784627d4a73d711ada2246a8d1169a6ae"}
+{"action":"read","file":"checks/T9.cjs","bytes":110,"hash":"f2bd932b65d555305f9cbda5a757f9bc00e8dee006a01238d17b9684dd26b5eb"}
+{"action":"read","file":"checks/T5a.cjs","bytes":129,"hash":"ce9b7cae24de4da3fa1568551c748d6f37ea933cffa816d17372dd4c03be06cc"}
+{"action":"read","file":"checks/T5b.cjs","bytes":105,"hash":"12781706e995505df73f14e10e40df7d4191dcc2ff51b5f435c8bc30cd17e33e"}
+{"action":"read","file":"report.txt","bytes":2105,"hash":"5ec699d061e4e297f46eceacbfba46ec5c3681f5a8fa1ef9b9c07e9b3b1a0b16"}
+{"action":"read","file":"report.txt","bytes":2105,"hash":"5ec699d061e4e297f46eceacbfba46ec5c3681f5a8fa1ef9b9c07e9b3b1a0b16"}
+{"action":"read","file":"report.txt","bytes":2117,"hash":"c772976271408162770108192309562d214b737a6ecaba84415ed2f30f495f8c"}

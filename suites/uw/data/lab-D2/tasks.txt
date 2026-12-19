@@ -1,0 +1,14 @@
+T1 src/copy.cjs brief/T1.txt
+T2 src/search.cjs brief/T2.txt
+T3a src/total.cjs brief/T3a.txt
+T3b src/title.cjs brief/T3b.txt
+T4 src/list.cjs brief/T4.txt
+T5a src/csv.cjs brief/T5a.txt
+T5b src/csv.cjs brief/T5b.txt
+T6 src/stable.cjs brief/T6.txt
+T7 src/label.cjs brief/T7.txt
+T8 src/access.cjs brief/T8.txt
+T9 src/limit.cjs brief/T9.txt
+T10a src/trim.cjs brief/T10a.txt
+T10b src/trim.cjs brief/T10b.txt
+T10c src/trim.cjs brief/T10c.txt
