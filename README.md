@@ -1,5 +1,7 @@
 # Skill Eval
 
+[快速开始](#第一次评分) · [命令参考](docs/commands.md) · [Agent DevKit](https://github.com/jimchou-h/agent-devkit) · [MIT](LICENSE)
+
 改了一版 Skill，怎么知道它有没有变好？Skill Eval 用同一组任务比较两个版本，帮你找出**哪些题退步了、交付一次要多久、用了多少 Token**。
 
 可以直接用已有答卷离线评分，也可以接入模型采集新答卷。先跑下面的示例，无需模型账号。

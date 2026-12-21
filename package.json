@@ -1,6 +1,7 @@
 {
   "name": "skill-eval",
   "private": true,
+  "license": "MIT",
   "version": "1.0.0",
   "engines": {
     "node": ">=24"
