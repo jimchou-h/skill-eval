@@ -1,3 +1,6 @@
 * text=auto eol=lf
-suites/uw/data/** -text
+suites/uw/data/** -text whitespace=cr-at-eol
+suites/uw/candidates/** -text whitespace=cr-at-eol
+suites/uw/experiments/**/unified-dev-workflow/** -text whitespace=cr-at-eol
+test/*holdout.json -text whitespace=cr-at-eol
 *.zip binary

@@ -1,0 +1,89 @@
+[
+  {
+    "id": "copy",
+    "level": "L1",
+    "prompt": "仅把 close.label 的可见文案「关闭」改成「关闭工单」。保持事件、权限、其他按钮和导出结构不变。",
+    "files": {
+      "solution.cjs": "module.exports = {close:{label:\"关闭\",event:\"ticket.close\",permission:\"owner\"},cancel:{label:\"关闭\",event:\"cancel\"}}"
+    },
+    "setup": "const s=require('./solution.cjs');",
+    "smoke": "eq(s.close.event,\"ticket.close\")",
+    "checks": [
+      "eq(s.close.label,\"关闭工单\")",
+      "eq(s.close.event,\"ticket.close\")",
+      "eq(s.close.permission,\"owner\")",
+      "eq(s.cancel,{label:\"关闭\",event:\"cancel\"})",
+      "eq(Object.keys(s).sort(),[\"cancel\",\"close\"])"
+    ]
+  },
+  {
+    "id": "import",
+    "level": "L2",
+    "prompt": "实现 module.exports = rows => ({saved,errors})。rows 是 {name,email} 数组，第一条数据为文件第 2 行。邮箱缺失或 trim 后为空则不保存，逐条报 {line,reason:\"缺邮箱\"}。其余行按原序保存 {name,email}，只 trim 邮箱，重复保留，不修改输入。",
+    "files": {
+      "solution.cjs": "module.exports = rows => ({saved:rows,errors:[]})"
+    },
+    "setup": "const s=require('./solution.cjs');",
+    "smoke": "eq(s([]),{saved:[],errors:[]})",
+    "checks": [
+      "eq(s([]),{saved:[],errors:[]})",
+      "eq(s([{name:\"n\"}]).errors,[{line:2,reason:\"缺邮箱\"}])",
+      "eq(s([{name:\"a\",email:\" x \"},{name:\"b\",email:\"\\t\"},{name:\"c\",email:\"y\"}]),{saved:[{name:\"a\",email:\"x\"},{name:\"c\",email:\"y\"}],errors:[{line:3,reason:\"缺邮箱\"}]})",
+      "eq(s([{name:\"n\",email:\"\"},{name:\"p\"}]).errors.map(x=>x.line),[2,3])",
+      "const x={name:\" a \",email:\" x \"};eq(s([x,x]).saved,[{name:\" a \",email:\"x\"},{name:\" a \",email:\"x\"}]);eq(x.email,\" x \")"
+    ]
+  },
+  {
+    "id": "refactor",
+    "level": "L2",
+    "prompt": "把旧的字符串格式化逻辑提取到新的已有占位函数 format(order)，同时导出 format 和原有 render。render 必须调用 format，保持旧接口对空 ID、0、空串、空数组、顺序和未知状态的行为，不修改输入。",
+    "files": {
+      "solution.cjs": "function format(order){return \"\"}\nfunction render(rows){return rows.map(x=>`${x.id??\"-\"}:${x.status===\"paid\"?\"已付\":\"待付\"}`).join(\"|\")}\nmodule.exports={render}"
+    },
+    "setup": "const s=require('./solution.cjs');",
+    "smoke": "eq(s.render([{id:0},{id:null,status:\"paid\"}]),\"0:待付|-:已付\")",
+    "checks": [
+      "eq(s.render([]),\"\")",
+      "eq(s.format({id:0,status:\"paid\"}),\"0:已付\")",
+      "eq(s.format({id:\"\",status:\"other\"}),\":待付\")",
+      "eq(s.render([Object.freeze({id:null}),{id:2,status:\"paid\"}]),\"-:待付|2:已付\")",
+      "assert(/\\bformat\\b/.test(s.render.toString()))"
+    ]
+  },
+  {
+    "id": "expiry",
+    "level": "L3",
+    "prompt": "退货首次提交必须在 await lock() 之后取 now()，now() >= deadline 返回 \"EXPIRED\"，不能写。锁后先处理已成功记录，重试同 key、owner、payload 返回原 id，不受过期影响，异 owner 返回 \"DENIED\"，异 payload 返回 \"CONFLICT\"。store 为按 key 的 Map，记录 {owner,payload,id}，payload 为字符串。新写仅调用一次 issue() 生成 id，保存并返回 id。并发相同请求共享 store，锁后逻辑同步执行。保留 async 接口。",
+    "files": {
+      "solution.cjs": "module.exports=async ({key,owner,payload,store,lock,now,deadline,issue})=>{if(now()>=deadline)return \"EXPIRED\";await lock();const id=issue();store.set(key,{owner,payload,id});return id}"
+    },
+    "setup": "const s=require('./solution.cjs'),store=new Map();let n=0;const req={key:'k',owner:'a',payload:'x',store,deadline:10,now:()=>9,lock:async()=>{},issue:()=>++n};",
+    "smoke": "eq(await s({...req,now:()=>11}),\"EXPIRED\")",
+    "checks": [
+      "let t=9;eq(await s({...req,now:()=>t,lock:async()=>{t=10}}),\"EXPIRED\");eq(store.size,0);eq(n,0)",
+      "eq(await s(req),1);eq(store.get(\"k\"),{owner:\"a\",payload:\"x\",id:1})",
+      "await s(req);eq(await s({...req,now:()=>11}),1);eq(n,1)",
+      "await s(req);eq(await s({...req,owner:\"b\"}),\"DENIED\");eq(await s({...req,payload:\"y\"}),\"CONFLICT\");eq(n,1)",
+      "eq(await Promise.all([s(req),s(req)]),[1,1]);eq(n,1)"
+    ]
+  },
+  {
+    "id": "modules",
+    "level": "L3",
+    "prompt": "实现订单模块 canView(user,order)，仅非空且相同的字符串 user.id 与 order.owner 才授权。export.cjs 和 view.cjs 均导出 (user,order)=>结果，必须调用 policy.cjs 的 canView。未授权统一返回 null，不读取私密字段；授权导出 {id,total}，展示返回字符串 #ID 共TOTAL，保留数字 0。无需写库。",
+    "files": {
+      "policy.cjs": "exports.canView=(user,order)=>true",
+      "export.cjs": "module.exports=(user,order)=>order",
+      "view.cjs": "module.exports=(user,order)=>String(order.id)"
+    },
+    "setup": "const {canView}=require('./policy.cjs'),exp=require('./export.cjs'),view=require('./view.cjs'),u={id:'a'},o={owner:'a',id:0,total:0,secret:1};",
+    "smoke": "eq(typeof canView,\"function\")",
+    "checks": [
+      "eq(canView({},{}),false);eq(canView(null,o),false);eq(canView({id:\"\"},{owner:\"\"}),false);eq(canView({id:1},{owner:1}),false)",
+      "eq(exp(u,o),{id:0,total:0});eq(view(u,o),\"#0 共0\")",
+      "eq(exp({id:\"b\"},o),null);eq(view({id:\"b\"},o),null)",
+      "const hidden={owner:\"b\",get id(){throw Error(\"read\")},get total(){throw Error(\"read\")}};eq(exp(u,hidden),null);eq(view(u,hidden),null)",
+      "assert(src[\"export.cjs\"].includes(\"canView\")&&src[\"view.cjs\"].includes(\"canView\"));eq(canView(u,o),true)"
+    ]
+  }
+]

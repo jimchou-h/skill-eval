@@ -1,0 +1,11 @@
+## ADDED Requirements
+### Requirement: 质量与用量
+P3 SHALL 保留旧门禁，按独立会话去重，缺测不推算。
+#### Scenario: 缺执行者
+- **WHEN** 只有调度用量
+- **THEN** 不计算完整交付成本
+### Requirement: 配对回归
+UW SHALL 按相同条件比较候选。
+#### Scenario: 低影响波动
+- **WHEN** 单次多读一次且没有交付后果
+- **THEN** 记录观察，不单独阻断

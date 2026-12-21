@@ -1,0 +1,31 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const assert=require('node:assert/strict');
+const {randomUUID}=require('node:crypto');
+const f=require('../lib/files.cjs');
+const frozenSkill=require('./frozen-skill.cjs');
+const home=path.resolve(process.env.CODEX_HOME||path.join(os.homedir(),'.codex'));
+const dir=path.join(home,'skills/skill-eval');
+const target=path.join(dir,'SKILL.md');
+const version=process.argv[2];
+assert(['status','v1','v2'].includes(version),'用法: node scripts/switch-skill.cjs status|v1|v2');
+assert(fs.lstatSync(dir).isDirectory()&&fs.lstatSync(target).isFile(),'需要普通安装目录与文件');
+const bodies={v1:frozenSkill('v1'),v2:frozenSkill('v2')};
+const before=fs.readFileSync(target,'utf8');
+const current=Object.keys(bodies).find(v=>bodies[v]===before);
+assert(current,'当前安装有本地修改或指向其他仓库，未覆盖');
+if(version!=='status'&&version!==current){
+  const backupDir=path.join(home,'skill-backups/skill-eval',current);
+  fs.mkdirSync(backupDir,{recursive:true});
+  const backup=path.join(backupDir,f.hash(target)+'.md');
+  if(!fs.existsSync(backup)) fs.copyFileSync(target,backup,fs.constants.COPYFILE_EXCL);
+  assert.equal(fs.readFileSync(backup,'utf8'),before,'备份校验失败');
+  const tmp=path.join(dir,randomUUID()+'.tmp');
+  fs.writeFileSync(tmp,bodies[version],{flag:'wx'});
+  assert.equal(fs.readFileSync(tmp,'utf8'),bodies[version]);
+  assert.equal(fs.readFileSync(target,'utf8'),before,'安装文件已改变');
+  fs.renameSync(tmp,target);
+  assert.equal(fs.readFileSync(target,'utf8'),bodies[version]);
+  console.log('备份',backup);
+}
+console.log(version==='status'?current:version,target,f.hash(target));

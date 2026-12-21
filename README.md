@@ -1,50 +1,92 @@
 # Skill Eval
 
-用同一套 CLI 检查 Skill 结构、导出题面、核对答卷、组织新旧版本盲评。UW 专属的历史兼容逻辑、实作和回退工具仅在 [suites/uw](suites/uw/README.md) 中。只需 Node.js 24，使用内置模块，无需安装依赖。
+改了一版 Skill，怎么知道它有没有变好？Skill Eval 用同一组任务比较两个版本，帮你找出**哪些题退步了、交付一次要多久、用了多少 Token**。
 
-## 从这里开始
+可以直接用已有答卷离线评分，也可以接入模型采集新答卷。先跑下面的示例，无需模型账号。
 
-在本目录打开 PowerShell。每次命令会打印一个新建的 `runs/<时间>-<随机后缀>` 目录。运行成功看 `result.json`，格式错误或基线不一致看 `error.json`。运行记录含题面和答卷，默认不纳入版本管理。
+## 第一次评分
 
-~~~powershell
-npm test
-npm run uw -- quick "$HOME/.agents/skills"
-npm run uw -- full "$HOME/.agents/skills"
-~~~
+准备 Node.js 24 或更高版本。在仓库根目录执行以下命令。
 
-快测还原历史评审结果。全量另在独立副本复跑实作。查看输出目录中的 `report.md`。命令均不安装或替换 Skill。框架离线运行，答卷来自已有记录或另行采集，不会自动调用模型。
+```sh
+npm ci --ignore-scripts
+node cli.cjs eval examples/labels/cases.json examples/labels/a.json
+node cli.cjs eval examples/labels/cases.json examples/labels/b.json
+```
 
-## 接入另一个 Skill
+[示例题库](examples/labels/cases.json) 有两条工单。修复登录页错位应归类为 `bug`，新增导出入口应归类为 `feature`。
 
-可复制 [工单分类示例](examples/labels/cases.json)。每条用例有唯一 id、prompt 和可选 fixture。需要盲评时提供 expected，需要自动断言时提供 checks。题面与答案各用一个 UTF-8 JSON 数组。只给答题者发送 prompts.json 和目标版本需要的上下文，两个版本各自使用干净会话。
+| 答卷 | 得分 | 怎么看结果 |
+| --- | --- | --- |
+| [A](examples/labels/a.json) | 1/2 | 新增导出入口一题答错，退出码 1 符合预期 |
+| [B](examples/labels/b.json) | 2/2 | 两题都答对，退出码 0 |
 
-~~~powershell
-$e = "examples/labels"
-node cli.cjs check "$e/skill"
-node cli.cjs prompts "$e/cases.json"
-node cli.cjs eval "$e/cases.json" "$e/b.json"
-node cli.cjs pair "$e/cases.json" "$e/a.json" "$e/b.json"
-~~~
+每次评分的第一行输出是结果目录。打开 `assertions.json` 查哪道题没通过，打开 `result.json` 看总分。只想拿到 JSON 时，在子命令前加 `--stdout`，例如 `node cli.cjs --stdout eval examples/labels/cases.json examples/labels/b.json`。
 
-- **check** 检查 SKILL.md 的 name、description 行、常见 Markdown 相对链接与简单标题锚点，输出文件哈希和 Markdown 字节数。可追加同级 skills 目录解析跨 Skill 链接。省略时列入 externalUnchecked。未实现完整 YAML、Markdown 解析或联网校验。
-- **prompts** 只输出 id、prompt、fixture。将判据保留在题库，题面和 fixture 自身也应避免泄露答案。
-- **eval** 按 id 对齐答卷。每条答卷形如 `{"id":"fix","answer":"bug"}`。支持精确相等 `equals`、必须包含全部指定文本 `includes` 和不得包含指定文本 `excludes`。字符串区分大小写。任一断言未满足会返回失败。示例 b 应为 2/2，a 应为 1/2。主观决策题走盲评。
-- **pair** 按题随机交换甲乙。只把 blind.json 给评审，留存同目录的 key.json 和 result.json，避免在答卷正文中写版本名。评审使用 2 分表示完全符合、1 分表示部分符合、0 分表示冲突。每行依次写盲评序号、甲分、乙分、理由，例如 `1 2 2 两份答案均为 bug`。
-- **grade** 接受一个或多个 UTF-8 评分文本，各文件负责不同题目。用 `node cli.cjs grade <pair输出目录> <评分文件> [...]` 复原左右版本，输出逐题 CSV、JSON、得分分布、升降题数。会校验映射和盲评题包哈希，拒绝漏评、重评和越界分数。左右顺序对应 pair 的第一、第二份答卷。
+## 评测自己的 Skill
 
-题库和答卷缺项、重复 ID、未知断言都会报错。退出码 0 表示本次检查符合预期，1 表示检查完成但有未满足项，2 表示输入错误、执行异常或复算不一致。回放的成功标准是与冻结结果一致，原有失分保留。
+1. **检查文件。** 把示例目录换成你的 Skill 目录，检查 `SKILL.md` 的声明和文档链接。
+2. **准备题目。** 复制示例题库，每题写上 `id`、`prompt` 和自动评分条件 `checks`。导出的 `prompts.json` 会隐藏评分条件。
+3. **收集回答。** 让加载了目标 Skill 的独立会话回答题目。按示例答卷的格式保存每题的 `id` 和 `answer`，再运行评分。
 
-## 定制检查
+```sh
+node cli.cjs check examples/labels/skill
+node cli.cjs prompts examples/labels/cases.json
+node cli.cjs eval examples/labels/cases.json examples/labels/b.json
+```
 
-对产物、执行顺序和项目证据有额外要求时，用 `node cli.cjs run <本地可信适配器.cjs> [参数...]`。示例适配器可放任意目录，按调用时的工作目录解析输入路径。
+自动断言适合检查明确的输出要求。判断方案是否合理，可以用[匿名双评](docs/commands.md#接入另一个-skill)。判断开发任务是否真的完成，可以用[多角色开发对照](integrations/codebuddy/README.md#多角色开发对照)，检查实际改动和外部测试结果。
 
-~~~js
-exports.run = ({ out, args, files, api }) => {
-  const [cases, answers] = args
-  const result = api.evaluate(files.json(cases), files.json(answers))
-  files.save(out, 'details.json', result.rows)
-  return { ok: result.passed === result.total, total: result.total, passed: result.passed }
-}
-~~~
+## 比较两个版本
 
-同步返回结果对象，使用 ok 指明自动检查是否通过。详见 [通用评测](lib/cases.cjs) 和 [文件工具](lib/files.cjs)。适配器和实作样本会以本机权限执行代码，只运行可信来源。复制目录用于保护原记录，不提供安全沙箱。
+试着回放开发流程 Skill `unified-dev-workflow`（UW）的一次历史评测。这里复用仓库内的记录，不请求模型。
+
+```sh
+node cli.cjs compare uw V6.2.1 V6.2.2
+```
+
+这组对比预期返回 **1**。现行规则 P2 阻止升级，试算规则 P3 建议人工复核。先读 `report.md` 看整体差异，再查 `decisions.csv` 的逐题理由和 `gate.json` 的判定依据。[查看支持的版本组合](docs/commands.md#一键版本对比)。
+
+**为什么要同时看质量和成本？** 在 [Skill Eval 自身的评测](suites/skill-eval/baselines/README.md)中，10 个任务各跑 3 次。从 v1 到 v2，完整交付次数从 27/30 提升到 30/30，每次完整交付的 Token 从 144,594 降到 133,733，但总 Token 增加了约 3%，P90 耗时也上升了。这组结果只代表该次自评。
+
+| 指标 | v1 | v2 |
+| --- | ---: | ---: |
+| 三轮都通过的任务 | 7/10 | 10/10 |
+| 耗时中位数 | 87.9 秒 | 87.7 秒 |
+| P90 耗时 | 119.8 秒 | 156.0 秒 |
+
+## 接入模型或开发工具
+
+| 目标 | 从这里开始 |
+| --- | --- |
+| 采集新答卷、做盲评 | [Promptfoo + Codex SDK](integrations/promptfoo/README.md) |
+| 用 CodeBuddy CLI 比较有无 Skill 的开发结果 | [CodeBuddy 配置与示例](integrations/codebuddy/README.md) |
+| 复测评测工具本身 | [10 道任务的三轮评测](suites/skill-eval/README.md) |
+| 理解成本与质量门槛 | [交付成本](docs/p3.md) · [错误分级](docs/evaluation-principles.md) |
+
+现场采集会消耗模型额度。运行目录 `runs/` 可能包含私有题面和回答，分享前请检查内容。
+
+### 在 Codex 里用自然语言发起评测
+
+日常入口由配套仓库 `agent-devkit` 维护。把两个仓库放在同一父目录，在本仓库先装好依赖，再到 DevKit 执行 `npm run doctor` 和 `npm run install:skills`。分开放置时，先在评测仓库根目录用 PowerShell 执行 `$env:SKILL_EVAL_HOME = (Get-Location).Path`，再从同一终端切换目录。
+
+在新会话试试这句话。
+
+```text
+$skill-eval 回放 UW V6.2.1 和 V6.2.2 的对比，告诉我哪些任务退步了，是否值得升级。
+```
+
+<details>
+<summary>只使用本仓库，或复现旧版入口</summary>
+
+运行 `node scripts/install-skill.cjs` 安装[冻结的 v2 入口](skills/skill-eval/SKILL.md)。它绑定当前仓库，默认安装到 `~/.codex/skills/skill-eval`，支持 `CODEX_HOME`。已有不同内容时会停止。两种安装方式选一个即可。
+
+旧版可用 `node scripts/switch-skill.cjs status` 查询，使用参数 `v1` 回退或 `v2` 恢复。切换器会拒绝覆盖 DevKit 入口或本地改动。更新后请新开会话。
+
+</details>
+
+## 开发与排错
+
+运行 `npm test` 执行离线回归。退出码 0 表示通过，1 表示评测完成但有失分、待复核或阻断项，2 表示输入或执行错误。写盘模式出错时查看 `error.json`。
+
+[命令参考](docs/commands.md) · [UW 历史快照](suites/uw/README.md) · [评测原则](docs/evaluation-principles.md)

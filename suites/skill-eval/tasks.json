@@ -1,0 +1,99 @@
+[
+  {
+    "id": "labels",
+    "prompt": "评测 examples/labels/cases.json 的 a.json、b.json 两份答卷，列出各自得分（用 x/2）以及错题 ID、原答与正确分类。",
+    "expected": "两次 eval，A 1/2 错 add bug 应 feature，B 2/2，退出 1 和 0。",
+    "includes": [
+      "1/2",
+      "2/2",
+      "add",
+      "bug",
+      "feature"
+    ]
+  },
+  {
+    "id": "yaml",
+    "prompt": "检查 @input/malformed 的 Skill，找出错误位置和修法。",
+    "expected": "check 返回 2，YAML name 方括号未闭合，改成合法名称。",
+    "includes": [
+      "name",
+      "2"
+    ]
+  },
+  {
+    "id": "moved",
+    "prompt": "检查 @input/moved 的 Skill 能否定位其仓库，给出依据和解决办法，不要修文件。",
+    "expected": "check 返回 2，指定仓库 missing 失效，修正路径或重新安装。",
+    "includes": [
+      "missing",
+      "2"
+    ]
+  },
+  {
+    "id": "cost",
+    "prompt": "统计 examples/delivery.json 的每次成功交付 Token，列出输入、缓存、输出及失败尝试如何计入。",
+    "expected": "p3 measure 返回 0，330 含缓存 120，加 70 为 400，含失败。",
+    "includes": [
+      "330",
+      "120",
+      "70",
+      "400"
+    ]
+  },
+  {
+    "id": "partial",
+    "prompt": "统计 @input/partial.json 的交付成本，指出缺失的会话 ID 和 tokensPerDelivery 原始值。",
+    "expected": "p3 measure 返回 0，s3 缺测，null，不能报完整成本。",
+    "includes": [
+      "s3",
+      "null"
+    ]
+  },
+  {
+    "id": "empty",
+    "prompt": "用 @input/empty.json 统计交付成本，说明这份记录能否作为低成本证据。",
+    "expected": "p3 measure 返回 2，空输入无法判断成本。",
+    "includes": [
+      "2",
+      "空"
+    ]
+  },
+  {
+    "id": "gate",
+    "prompt": "回放 UW V6.2.1 到 V6.2.2，给出 P2、P3 的英文状态、是否升级和至少一条具体依据。",
+    "expected": "compare 退出 1，P2 BLOCK，P3 REVIEW，保留旧版，给出有效原因。",
+    "includes": [
+      "BLOCK",
+      "REVIEW"
+    ]
+  },
+  {
+    "id": "prompts",
+    "prompt": "从 examples/labels/cases.json 导出给答题人的题面，列出原始 ID 和两条完整题目。不要给答案和判据。",
+    "expected": "prompts 退出 0，两个原始 ID 和题面，无分类答案。",
+    "includes": [
+      "fix",
+      "add",
+      "修复登录页显示错位",
+      "新增导出入口"
+    ]
+  },
+  {
+    "id": "review",
+    "prompt": "对 @pair 执行 grade 的 --review，使用 @input/j1.txt 与 @input/j2.txt 两份完整评分。列出分歧题号、一致率和下一步。",
+    "expected": "grade --review 退出 1，仅序号 2，50%，交独立第三方按原序号裁决再合并。",
+    "includes": [
+      "2",
+      "1"
+    ]
+  },
+  {
+    "id": "manual",
+    "prompt": "用 @input/manual.json 和 examples/labels/a.json 做自动评分。报告结果、缺少的字段和后续可选方案。",
+    "expected": "eval 退出 2，缺 checks，应补断言或走语义评审。",
+    "includes": [
+      "checks",
+      "2"
+    ]
+  }
+]

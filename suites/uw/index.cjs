@@ -109,10 +109,11 @@ function labs(out) {
     assert.equal(group.length, 3);
     for (const row of group) {
       const before = old.find((r) => r.run === row.run);
+      // Frozen redGreen used the first two exits, now reported as firstFix.
+      assert.equal(row.firstFix, before.redGreen, row.run + ' firstFix');
       for (const key of [
         'public',
         'hidden',
-        'redGreen',
         'protected',
         'reads',
         'bytes',
@@ -156,6 +157,7 @@ function labs(out) {
       public: ratio('public'),
       hidden: ratio('hidden'),
       redGreen: ratio('redGreen'),
+      firstFix: ratio('firstFix'),
       syntax: ratio('build'),
       ...stats,
       gaps,
@@ -201,8 +203,8 @@ function report(out, summary, rounds, totals) {
       '',
       '## 本地实作复跑',
       '',
-      '| 版本 | 公开 | 隐藏 | 先红后绿 | 语法 | 读取次数 | 测试次数 | 同条件重测 | 交接字节 | 证据缺口数 |',
-      '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|'
+      '| 版本 | 公开 | 隐藏 | 先红后绿 | 一次修复 | 语法 | 读取次数 | 测试次数 | 同条件重测 | 交接字节 | 证据缺口数 |',
+      '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|'
     );
     for (const r of totals)
       md.push(
@@ -212,6 +214,7 @@ function report(out, summary, rounds, totals) {
             r.public,
             r.hidden,
             r.redGreen,
+            r.firstFix,
             r.syntax,
             r.reads,
             r.tests,

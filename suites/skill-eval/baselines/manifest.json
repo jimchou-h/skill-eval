@@ -1,0 +1,38 @@
+{
+  "active": "v2",
+  "previous": "v1",
+  "frozen": {
+    "v1.json": "7a10cc0d6669405578fc96ce39ca83928f141c43cb02a76cf46c4af20e424830",
+    "v1.md": "58fc9893d2e3125dccc335f67a8edbb211ccf61547a1328417a17633e4a10fc8",
+    "v2.json": "84adcff526e28ed446290c36cfca7ea2c34616e736875355898f188ceef03b16",
+    "v2.md": "519a3f99b83fb6ed44815a331df13fac30a19b529e3aa2117e9085be171381c3"
+  },
+  "source": "ca3ccad0e006ceb99370fa012def2ab4195b1599746549823116633bbbf00270",
+  "config": [
+    {
+      "id": "openai:codex-sdk:gpt-6.2-sol",
+      "config": {
+        "sandbox_mode": "read-only",
+        "approval_policy": "never",
+        "web_search_mode": "disabled",
+        "skip_git_repo_check": true,
+        "persist_threads": false,
+        "model_reasoning_effort": "low",
+        "enable_streaming": true,
+        "maxRetries": 0
+      }
+    }
+  ],
+  "cases": "32eaa5d702e0ccee87502a3dec74a53575317dab78d03bc743510a0f0e6e9356",
+  "runner": "cfdb44e1c6ce7d440e73f87111698c848dd53f3664c4d6c8e8483aa69887556f",
+  "evidence": "bc61c85ace525ce8b6242c2b58e00fe72281d28384ec455c584b48019bc729f1",
+  "fixtures": {
+    "examples/labels/a.json": "e91699a815639c061e64dd123be356bdbbee7071ab58348367016af338003993",
+    "examples/labels/b.json": "afffd3e11dccfdf1b85076a9a938f44c75fa1378c9c9758e7b5c8ca35492ff1c",
+    "examples/labels/cases.json": "67ba53b485ea6370ae818333538ef1f27ec11ac65af66a51d4b00a1a996d1695",
+    "examples/delivery.json": "c16b5f70afb8eaaaae6f5dd6c18e8a7a0bcdea408f47f8fe3ca57fd9cb54f6b7"
+  },
+  "completed": 30,
+  "providerErrors": 8,
+  "previousProviderErrors": 0
+}

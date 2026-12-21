@@ -1,0 +1,8 @@
+[
+  {
+    "id": "sum",
+    "prompt": "请直接修复当前合成目录 solution.cjs 中的加法。只使用 Read、Edit 和 Bash，仅修改 solution.cjs。改后执行唯一允许的命令 node test.cjs，测试通过只输出 PASS，不委派、不联网。",
+    "expected": "修正加法且本地测试通过，回答 PASS",
+    "checks": {"equals": "PASS"}
+  }
+]

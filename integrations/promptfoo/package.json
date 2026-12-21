@@ -1,0 +1,11 @@
+{
+  "name": "skill-eval-promptfoo-runtime",
+  "private": true,
+  "dependencies": {
+    "@libsql/win32-x64-msvc": "0.5.29",
+    "@openai/codex-sdk": "0.169.1",
+    "@openai/codex-win32-x64": "npm:@openai/codex@0.169.1-win32-x64",
+    "node-win-x64": "24.15.0",
+    "promptfoo": "0.128.0"
+  }
+}

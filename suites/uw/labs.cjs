@@ -16,6 +16,19 @@ const run = (args, cwd, timeout = 15000) => {
   return r;
 };
 const count = (a, p) => `${a.filter(p).length}/${a.length}`;
+const inShortLab = (id) => /^(T4|T5a|T5b|T7|T8|T10[a-c])$/.test(id);
+function scoreTraces(publicIds, traces) {
+  const fixes = publicIds.filter((id) => id !== 'T6' && id !== 'T8');
+  const outcomes = fixes.map((id) => {
+    const [, sequence, matched] = traces.find(([task]) => task === id) || [];
+    if (matched !== true || !/^1(?:,[01])*,0$/.test(sequence)) return 0;
+    return sequence.split(',')[1] === '0' ? 2 : 1;
+  });
+  return {
+    redGreen: count(outcomes, (n) => n > 0),
+    firstFix: count(outcomes, (n) => n === 2),
+  };
+}
 const copy = (src, dst) => {
   fs.mkdirSync(dst);
   for (const e of fs.readdirSync(src, { withFileTypes: true })) {
@@ -48,7 +61,7 @@ function judge(name, dir) {
     .map((x) => x.split(' '));
   let result = {};
   result.public = Object.fromEntries(
-    tests.filter((id) => !sub || /^(T4|T5a|T5b|T7|T8|T10[a-c])$/.test(id)).map((id) => [id, check(id)])
+    tests.filter((id) => !sub || inShortLab(id)).map((id) => [id, check(id)])
   );
   let cases = [
     [
@@ -120,11 +133,13 @@ function judge(name, dir) {
       }
     });
   result.redGreen = refs.map(([id, file]) => {
-    let rows = log.filter((x) => x.action === 'test' && x.file === 'checks/' + id + '.cjs');
+    const checkFile = 'checks/' + id + '.cjs';
+    const rows = log.filter((x) => x.action === 'test' && x.file === checkFile);
+    const last = rows.at(-1);
     return [
       id,
       rows.map((x) => x.code).join(','),
-      rows.some((x) => x.code === 0 && x.hash === hash(dir + '/' + file)),
+      last?.code === 0 && last.hash === hash(dir + '/' + file) && last.test === hash(dir + '/' + checkFile),
     ];
   });
   result.protected = inputs.every(
@@ -273,12 +288,11 @@ function runLabs(root, out, keys, fresh) {
         };
       });
     evidence.push(...records);
-    const rg = m.redGreen.filter(([id]) => id in m.public && id !== 'T6' && id !== 'T8');
     const row = {
       run: k,
       public: count(Object.values(m.public), (x) => x === 0),
       hidden: count(m.hidden, (x) => x[2] === true),
-      redGreen: count(rg, (x) => x[1].startsWith('1,0') && x[2]),
+      ...scoreTraces(Object.keys(m.public), m.redGreen),
       build: count(builds, (x) => x[1] === 0),
       reads: m.samples.reads,
       bytes: m.samples.bytes,
@@ -328,4 +342,4 @@ function runLabs(root, out, keys, fresh) {
 if (require.main === module && process.argv[2] === '--judge') {
   console.log(JSON.stringify(judge(process.argv[3], process.argv[4])));
 }
-module.exports = { runLabs };
+module.exports = { runLabs, scoreTraces, inShortLab };

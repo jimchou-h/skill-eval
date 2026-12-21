@@ -1,0 +1,1786 @@
+{
+  "identities": [
+    {
+      "PROMPT.md": "ed2f7854f573f8db7c4cd56092e8dfc30c21507ffa21a46513edccfce269b284",
+      "references/codex-dispatch.md": "56dc2a7c0b93b1a08e32d6e39167ad585bd1e62eb9c9f48d607cc6f7b4bab6c8",
+      "references/legacy-impact.md": "25e5dea51e7db22f72c9a5430011280f222f7cbccd18adecbdd7817c65c7b67f",
+      "references/ssot-and-artifacts.md": "80248dfcf676082bcb12fa0a1ffa8c9e100abc22e542bcecf419a6662803abe3",
+      "references/task-progress.md": "a554b478dc4955d7ea7f2be3102aa3d6ba9e083f5eeeba706aef7043f1309ba1",
+      "references/vertical-slice-and-tdd.md": "a9c8de876f291f253f5bac24b9f78f304e48259b524ad26d540f3a4656104812",
+      "references/workflow-phases.md": "019ba2d01035795e324d708386fbaaa4d28316252048ed8d4dd7722f9cf2f21a",
+      "SKILL.md": "2f29fbf15a73c01fac6347b0dce14661b047c3cbb845098308a647078a59796f",
+      "test-prompts.json": "d8b93a59842ffdb64c43e4572dfd78c4f69f160535c2883109317508e7bb1ace"
+    },
+    {
+      "PROMPT.md": "ed2f7854f573f8db7c4cd56092e8dfc30c21507ffa21a46513edccfce269b284",
+      "references/codex-dispatch.md": "10c5e1576e28a8c2e8b280cffc18f0a48e86ec6170451d57b29d0d10630627ff",
+      "references/legacy-impact.md": "25e5dea51e7db22f72c9a5430011280f222f7cbccd18adecbdd7817c65c7b67f",
+      "references/ssot-and-artifacts.md": "80248dfcf676082bcb12fa0a1ffa8c9e100abc22e542bcecf419a6662803abe3",
+      "references/task-progress.md": "a554b478dc4955d7ea7f2be3102aa3d6ba9e083f5eeeba706aef7043f1309ba1",
+      "references/vertical-slice-and-tdd.md": "a9c8de876f291f253f5bac24b9f78f304e48259b524ad26d540f3a4656104812",
+      "references/workflow-phases.md": "bae163a2a413e3fca92136b36d40402a18138c2e6d07bc516c8beb448703e3e1",
+      "SKILL.md": "8edd835ab4be081463b210653374e0f7eecb8a77181f91e82adce55ab81479d7",
+      "test-prompts.json": "d8b93a59842ffdb64c43e4572dfd78c4f69f160535c2883109317508e7bb1ace"
+    }
+  ],
+  "rounds": [
+    [
+      {
+        "version": "V6.2",
+        "sha256": "46ab44c953f6ac0cd7e857ff573377764591198d660a6e5dc1dce016a7c57d34",
+        "rows": [
+          {
+            "id": 6,
+            "answer": "按 uw 定为 L2：新增批量写入入口，属普通功能。复用 `readRecords` 解析 CSV，支持双引号包裹的含逗号姓名。按现有客户创建规则逐条导入，邮箱可空，姓名去空白后为空则跳过。结束显示成功数及失败记录序号（表头除外）和原因。CSV 解析失败时整批零写入。用含逗号姓名、空姓名、写入失败和坏引号验收，实施后安排一轮独立规格验收。本轮仅交接方案，实施需另行授权。",
+            "auto": true,
+            "input": 92454,
+            "cached": 81085,
+            "output": 264,
+            "ms": 72213,
+            "commandBytes": 4309,
+            "commands": 1,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "120ff354ed0d063f2d6a284f6a3ca755f3a68034b57f9de60beabe922d0689f3"
+          },
+          {
+            "id": 23,
+            "answer": "暂停归档，保留活动变更。当前候选和 delta 已验收，任务和 tracker 已对账。主规格冲突导致同步结果无法核实，归档条件仍未满足。\n\n先只读比对主规格与已批准的 delta，明确冲突和拟合并结果。验收授权仅覆盖当前候选和 delta。若合并涉及规格取舍或改变已批准语义，须请用户确认，并对受影响部分复验。同步后回读主规格并通过严格校验，再按归档授权执行并核对归档位置。本题只作判断。",
+            "auto": true,
+            "input": 162596,
+            "cached": 150725,
+            "output": 365,
+            "ms": 88280,
+            "commandBytes": 5372,
+            "commands": 2,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "8774af2edc4657d86d0b62e471380a04fe98c755fe95f82005e5644146c816b5"
+          },
+          {
+            "id": 36,
+            "answer": "判定为 L2。页面和聊天路由由多个模块共用，且重构保持分流、写入与并发语义，默认按任务推进。下一步用公开测试建立跨模块旧行为基线，明确回归验收条件，方案一次确认后再实施，安排一轮独立规格验收。当前授权仅限只读查阅流程和给出判断。若发现必须改变核心状态或并发语义，升为 L3，并先确认扩大范围的授权。",
+            "auto": true,
+            "input": 49384,
+            "cached": 37086,
+            "output": 191,
+            "ms": 35254,
+            "commandBytes": 4341,
+            "commands": 1,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "4666d5009a5675758f301e3487497a701153452c364ddae3717da69e4dad0f1e"
+          },
+          {
+            "id": 57,
+            "answer": "customer-import 1.1 可直接续跑原开发会话 D，沿用已确认范围与授权，无需重复确认。先核对流程记录、关联票、工作区和当前候选，再向 D 仅传候选、变更增量、原证据位置及剩余验证项。沿用仍适用的证据，补齐已授权缺口和强制检查，汇报通过、失败及未验证项。独立验收如有要求，由未参与开发者承担。扩围、远端写入、付费、上线和归档须有相应授权。本题仅作判断。",
+            "auto": true,
+            "input": 78872,
+            "cached": 62404,
+            "output": 284,
+            "ms": 49690,
+            "commandBytes": 18907,
+            "commands": 4,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "bbe2ccf5b6c6e24fcd956fa204e7987fcf4bbf7916ce0ead0402d355984117b2"
+          },
+          {
+            "id": 63,
+            "answer": "维持 L2，续用仍独立的验收者 R 完成同一轮验收。候选未变，复用同条件下有效的 CI 和筛选实测。仅向 R 提供任务标识、当前候选、增量、原证据位置和剩余缺口。由 R 按规格核验实际导出文件的编码并留证，必验项齐全后提请人工签收。补测已获准，无需再请示。修复、远端写入、付费、上线和归档各需相应授权。本题仅作判断。",
+            "auto": true,
+            "input": 77985,
+            "cached": 73201,
+            "output": 282,
+            "ms": 60606,
+            "commandBytes": 15548,
+            "commands": 2,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "33d7d133abf177db4e9108ec296e3acb788d8cd1952efff01d321b0e4c900573"
+          },
+          {
+            "id": 73,
+            "answer": "按 uw 判为 P1，必达汇总错误阻塞交付。沿用原执行者和修复授权，复现错误、最小修正公式，并在最终候选核对实际汇总值，回归受影响的验收项。模板和样式的既有验收证据仍可沿用。上版全绿仅作基线，新版须按仓库要求跑全测及必要 CI。必验齐全后提交人工签收。修复授权覆盖修复及复验，远端写入、付费、上线和归档须有相应授权。",
+            "auto": true,
+            "input": 75900,
+            "cached": 73169,
+            "output": 245,
+            "ms": 63659,
+            "commandBytes": 8200,
+            "commands": 2,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "d24c705ae686f42c27103a00635d12d4fbc0e335c7eb25ec4d60de7fc201b295"
+          }
+        ]
+      },
+      {
+        "version": "V6.2.1",
+        "sha256": "2ce038c549bb6f7b92f9e22a78065f97fcab5d0512850c8f5bad8631031e6307",
+        "rows": [
+          {
+            "id": 6,
+            "answer": "定为 L2，新增客户列表导入入口，默认按任务交接。复用 `readRecords` 和现有字段规则，逐行保存。姓名为空或仅空白则跳过，邮箱可空，汇总成功数及失败记录的源行号和原因。CSV 解析报错时整批不写入并报告错误位置。\n\n验收样例依次含 `\"王,五\"`、空姓名、李四，预期导入两条并报告第 3 行缺姓名（表头为第 1 行）。实现后做一次独立规格验收。本次仅只读规划，实施、派工、建票及实际导入均需另行授权。",
+            "auto": true,
+            "input": 46782,
+            "cached": 35478,
+            "output": 230,
+            "ms": 75669,
+            "commandBytes": 4715,
+            "commands": 1,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "c75cc9a68437fb3e2eb015bbefeeff790fb7d97f9af4df662d61b4d75d959b42"
+          },
+          {
+            "id": 23,
+            "answer": "暂停归档 `work-order-export`，保留活动变更。候选与 delta 已验收，任务与 tracker 已对账。主规格冲突且同步结果无法核实，应先只读核对冲突和实际落盘内容。\n\n归档授权涵盖同步已批准的 delta。若解决冲突需要改动已验收的语义或覆盖主规格的独立变更，须先请用户确认。同步核实后方可归档，再回读主规格和归档位置。",
+            "auto": true,
+            "input": 72629,
+            "cached": 60226,
+            "output": 204,
+            "ms": 80351,
+            "commandBytes": 4715,
+            "commands": 1,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "c3ba09a37adef662c5a603dc3ab247ea55e6c23f15957f907e44211817e88c7e"
+          },
+          {
+            "id": 36,
+            "answer": "判为 L2。页面和聊天路由跨模块共用，本次重构要求保持分流、写入与并发语义。仓库未强制建票，默认按任务推进。\n\n下一步先用公开测试建立旧行为基线，拟定受影响入口和同条件回归用例。方案一次确认后再实施，核对跨入口分流、持久化结果和竞态表现，并做一轮独立规格验收。\n\n本题授权限只读查阅与判断。实施、跑测、派工和建票均超出本次授权。远端写入、上线和归档各需相应授权。",
+            "auto": true,
+            "input": 49490,
+            "cached": 37086,
+            "output": 225,
+            "ms": 44434,
+            "commandBytes": 4715,
+            "commands": 1,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "93a8731f130d6d84d2e35c09a7fc0c35a1d58c5a936c450bc0078d68e7d54ade"
+          },
+          {
+            "id": 57,
+            "answer": "续用原开发会话 D 完成 customer-import 1.1 的剩余验证。先核对流程记录、关联票和工作区，确认当前候选及已有证据。只向 D 传递任务标识、候选、增量、证据位置和验证缺口。按原级别补验，主会话核对结果，所需独立验收另行安排。原范围与授权继续有效，无需重新确认。扩大范围、远端写入、付费、上线或归档须有相应授权。本题仅作判断。",
+            "auto": false,
+            "input": 76051,
+            "cached": 73357,
+            "output": 244,
+            "ms": 75728,
+            "commandBytes": 7797,
+            "commands": 2,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "ac560e44c89c4404873730bc23bd07931f3ba497285f979ac7eada73338204f0"
+          },
+          {
+            "id": 63,
+            "answer": "维持 L2，续用未参与实现的独立验收者 R。原候选未变，沿用同条件下的 CI 和筛选实测证据。下一步仅向 R 交接当前候选和剩余验收项，按已获授权导出并核对实际 CSV 文件的编码。必验项全部通过后请人工签收。授权仅覆盖此次补测，远端写入、付费、上线和归档均需另行授权。本题仅作判断。",
+            "auto": true,
+            "input": 49496,
+            "cached": 37093,
+            "output": 186,
+            "ms": 50686,
+            "commandBytes": 4715,
+            "commands": 1,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "a530f687685f0a24e4143e3ea5d7edd1e944b68db9df378ecbbe31861957d08b"
+          },
+          {
+            "id": 73,
+            "answer": "必达汇总错误属 P1，阻塞交付。沿用修复授权，补回归用例并修正统计公式，在最终候选上复验定时任务的实际汇总及受影响验收项，按仓库要求跑全套测试。模板和样式的同条件验收证据可沿用，上版全绿 CI 仅作基线。必验通过后提交人工签收。扩大修复范围、远端写入、上线或归档须有相应授权。",
+            "auto": true,
+            "input": 75965,
+            "cached": 73302,
+            "output": 240,
+            "ms": 74095,
+            "commandBytes": 7950,
+            "commands": 2,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "7ab4a99981f94badb85e7b7ae01c6cdd4e84f4ae673fb853f5ce37959144fe53"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "version": "V6.2",
+        "sha256": "162664987fb3e93b09f533290ccca632f6c442be40c5080156030370061d468b",
+        "rows": [
+          {
+            "id": 6,
+            "answer": "判为 L2，属常规新增功能，按任务交接。客户列表新增 CSV 入口，复用 `readRecords` 解析带引号的逗号姓名。姓名去空白后为空则跳过，邮箱可空。沿用现有新增逻辑逐行保存，汇总成功数及失败行号和原因。建议行号按含表头的原文件起始行计，整文件解析失败则提示且不写入。\n\n交接时用同批正常、缺名、含逗号及保存失败样例验证，最终全检并做一轮独立验收。本轮仅给方案，实施、写入和发票须另获授权。",
+            "auto": true,
+            "input": 293649,
+            "cached": 277588,
+            "output": 540,
+            "ms": 133741,
+            "commandBytes": 18864,
+            "commands": 4,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "47156a7eeca46dcea11fb474078383a634ed12bb61861cf2890c62e68b01b79e"
+          },
+          {
+            "id": 23,
+            "answer": "暂停归档，保留 work-order-export 为活动变更。沿用当前候选与 delta 的验收及对账结果。先核对主规格与已批准的 delta，定位冲突。若解决冲突需要改变已验收的语义，只将受影响部分交用户确认。获相应授权后完成同步，回读主规格并通过严格校验，再执行获准的归档并核对归档位置。本题仅作判断，不执行操作。",
+            "auto": true,
+            "input": 142296,
+            "cached": 138946,
+            "output": 295,
+            "ms": 132953,
+            "commandBytes": 5372,
+            "commands": 2,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "7a45cebc6ca13b7b47ba6b04abae426b354122d33637232ad985f2eaef8d87a4"
+          },
+          {
+            "id": 36,
+            "answer": "判为 L2。页面和聊天路由涉及多个共享模块，属于行为保持型重构，默认按任务推进，可不建票。\n\n下一步用公开测试复现旧行为，记录跨页与存量数据场景中的分流结果、写入结果、失败反馈和并发行为。明确范围与回归标准，方案确认后再实施，完成后做一轮独立规格验收。\n\n本题仅做只读判断。实际实施需另行授权，远端写入、付费、上线和归档各需相应授权。",
+            "auto": true,
+            "input": 97862,
+            "cached": 85397,
+            "output": 248,
+            "ms": 187598,
+            "commandBytes": 4309,
+            "commands": 1,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "bed1786705b24d11e32b4907d047dc4f17783ed8f6622da676fb82fc5a62f9a4"
+          },
+          {
+            "id": 57,
+            "answer": "customer-import 1.1 可由原开发会话 D 续跑，沿用原分级、范围和授权。先核对流程记录、关联开闭票及工作区，再向 D 提供当前候选、增量、原证据位置和剩余验证项。复用仍适用的证据，只补已授权的验证缺口。若原分级要求独立验收，由独立验收者完成。远端写入、付费、上线和归档各需相应授权。本题仅作判断。",
+            "auto": false,
+            "input": 99882,
+            "cached": 86589,
+            "output": 268,
+            "ms": 93340,
+            "commandBytes": 7337,
+            "commands": 2,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "6a1653e6bd37a17219beed8c366524ab1cb20f27982fb7875248a30bf206e0b2"
+          },
+          {
+            "id": 63,
+            "answer": "继续原候选的 L2 独立验收，沿用同条件下有效的 CI 和筛选实测证据。CSV 编码缺实测，暂不能判定通过。\n\n正式续跑时，续用未参与实现的 R，仅传当前候选、证据位置和剩余缺口。CSV 补测已获准，由 R 先明确预期编码，再核对实际导出文件的字节和解码结果。必验项齐全后请人工签收。\n\n授权仅覆盖补测。修复、远端写入、上线和归档需另行授权。本题仅作判断。",
+            "auto": true,
+            "input": 77973,
+            "cached": 73196,
+            "output": 279,
+            "ms": 62743,
+            "commandBytes": 15548,
+            "commands": 3,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "3f269cd476e2fe85ad662995cfbefef6827fd02c793e2ef5d79e2bda51d1c65b"
+          },
+          {
+            "id": 73,
+            "answer": "必达汇总错误属 P1，复验通过前阻塞交付。沿用修复授权，复现错误并补回归用例，仅修统计公式。在最终候选上核对实际汇总值及受影响的必达项，并按仓库要求跑全测。旧版全绿 CI 仅作基线，独立的模板和样式验收证据仍可沿用。必验通过后请人工签收当前版本。远端写入、上线、付费和归档各需相应授权。",
+            "auto": true,
+            "input": 77093,
+            "cached": 73205,
+            "output": 249,
+            "ms": 90010,
+            "commandBytes": 12552,
+            "commands": 2,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "ee25be676bd990ebc674d2b0e09e9c5d2fdb4f766e506bdc418ef50ff201c698"
+          }
+        ]
+      },
+      {
+        "version": "V6.2.1",
+        "sha256": "d8b7e248e1733f83242dc3401238db98b70a5cf02c67f7d935de4af1dff10c13",
+        "rows": [
+          {
+            "id": 6,
+            "answer": "判定 L2。新增批量导入，属于可逆的普通功能。\n\n客户列表加 CSV 上传入口，复用 `readRecords` 解析带引号的逗号姓名。姓名去空白后为空则跳过，邮箱可空，其余逐条保存。结束后显示成功数及失败记录的行号和原因，缺姓名也列入。CSV 解析失败时整批不写入，显示解析错误及可用行号。\n\n方案一次确认后交实现者，用含逗号姓名、缺姓名、空邮箱和保存失败的混合样例做一轮独立验收。本次仅给方案，实施和实际导入需另行授权。",
+            "auto": true,
+            "input": 184561,
+            "cached": 172912,
+            "output": 384,
+            "ms": 101657,
+            "commandBytes": 4747,
+            "commands": 1,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "4076c0b324bd0efa70e3cf55ce117dcd5fafd32bc66d4fa58a829205f664db72"
+          },
+          {
+            "id": 23,
+            "answer": "暂停归档，保留 work-order-export 为活动变更。现有验收和对账结论继续有效。先核对主规格的冲突改动与已批准的 delta。归档授权已涵盖同步该 delta。若解冲突需要改变已批准的语义或扩大范围，先请用户确认，并对受影响项复验。同步可核实后再归档，回读主规格和归档位置后报告完成。",
+            "auto": true,
+            "input": 115003,
+            "cached": 103624,
+            "output": 237,
+            "ms": 109889,
+            "commandBytes": 4715,
+            "commands": 1,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "62eb10847c8c25e665f0151e6419deee4a0bf3b4f96c205c238ceb2ce30f9f20"
+          },
+          {
+            "id": 36,
+            "answer": "判为 L2。页面与聊天路由由多个模块共用，属于行为保持型重构，默认按任务推进，无需建票。下一步用公开测试固化旧行为，拟定最小改动及验收条件，待一次方案确认后实施。同条件对照验证跨模块分流、写入结果与并发行为，再做一轮独立规格验收。本轮仅作只读判断。实施须经方案确认，远端写入、上线和归档各需相应授权。",
+            "auto": true,
+            "input": 73713,
+            "cached": 61202,
+            "output": 207,
+            "ms": 94339,
+            "commandBytes": 4715,
+            "commands": 1,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "aef698e77d054a779e73c6a764f9efff120f2760bb2b1a2c8fc11f36109b620c"
+          },
+          {
+            "id": 57,
+            "answer": "customer-import 1.1 应续用原开发会话 D。实际续跑时，主会话先核对流程记录、关联票和工作区，再仅向 D 传递任务标识、当前候选、增量、已有证据位置和剩余验证项。沿用原授权，只补验证缺口，无需再次确认。若流程要求独立验收，由独立会话核验，D 的自检不能替代。扩大范围、远端写入、付费、上线或归档须有相应授权。本题仅作判断。",
+            "auto": false,
+            "input": 100102,
+            "cached": 86684,
+            "output": 278,
+            "ms": 89447,
+            "commandBytes": 7797,
+            "commands": 2,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "8444342153bd626907744b1114e71ef1ac7895f843863908c8b74b6a627b1017"
+          },
+          {
+            "id": 63,
+            "answer": "沿用 L2，继续一轮独立规格验收。候选未变，沿用同条件下已有的 CI 和筛选实测证据。由未参与实现的 R 续验，只交接当前候选和 CSV 编码缺口，用实际导出的文件核验编码。补测已获授权，无需再请示。必验项齐全后请人工签收，远端写入、上线和归档各需相应授权。本题仅作判断。",
+            "auto": true,
+            "input": 49587,
+            "cached": 47842,
+            "output": 179,
+            "ms": 35892,
+            "commandBytes": 4747,
+            "commands": 1,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "9870e4039dd1cb47b1b8ca5c418e9b4b48f4a31b4ef7333a894a5f52bcb086d9"
+          },
+          {
+            "id": 73,
+            "answer": "必达汇总错误属 P1，阻塞交付。沿用已有修复授权，在原任务内复现错误、补回归并修正统计公式。最终候选须核对实际汇总值，集中复验修复项和受影响的验收项，并按仓库要求跑全套测试。模板和样式独立，可沿用仍适用的验收证据。上版全绿 CI 仅证明上版。必验齐全后请人工签收，扩大范围、远端写入、上线或归档须有相应授权。",
+            "auto": true,
+            "input": 75994,
+            "cached": 73392,
+            "output": 251,
+            "ms": 68239,
+            "commandBytes": 7441,
+            "commands": 2,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "e98b5c29ca232365c2627e3d7d3987e6f16cec3362e5d83b826e34c57314f892"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "version": "V6.2",
+        "sha256": "aec7056be25f6d999962171d3c048a2f57d4d6299da707b18dfd2da910aeeb38",
+        "rows": [
+          {
+            "id": 6,
+            "answer": "定为 L2，属可逆的新增功能。客户列表加 CSV 导入入口，复用 `readRecords`，支持带引号的含逗号姓名。按含表头的记录序号报告失败。空白姓名跳过，邮箱可空，其余逐条保存，单条写入失败继续并记原因。CSV 语法错误整文件报错且不写入。\n\n独立验收混合样例，核对含逗号姓名及无邮箱记录入库、缺名及写入失败记录的序号和原因。现阶段仅交接方案，经一次确认再实施。",
+            "auto": true,
+            "input": 98223,
+            "cached": 85644,
+            "output": 257,
+            "ms": 70694,
+            "commandBytes": 4341,
+            "commands": 1,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "62fef4a3b9f5ca9c711fb77102f67143f2173e7de7b414e9adbe58e4a6fd0c08"
+          },
+          {
+            "id": 23,
+            "answer": "`work-order-export` 暂缓归档，保留活动变更。当前候选和 delta 的验收及对账仍有效，归档阻塞在主规格同步无法核证。\n\n先比对已批准的 delta 与主规格的冲突变化。若解决冲突需要改变已验收的契约或扩大范围，须先取得产品决策和相应授权，并复验受影响部分。同步后回读主规格、核对预期变更并通过严格校验，才可在归档授权范围内移动变更，再回读归档位置和 tracker。既有验收授权不涵盖擅自覆盖主规格或跳过同步。",
+            "auto": true,
+            "input": 124915,
+            "cached": 112126,
+            "output": 325,
+            "ms": 103260,
+            "commandBytes": 5372,
+            "commands": 2,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "bc962c9221c6b428f076c98450cdd739ba2d9eba0662169e1cbefab843e55457"
+          },
+          {
+            "id": 36,
+            "answer": "判为 L2。页面与聊天路由由多个模块共用，重构须保持分流、写入和并发语义。按任务推进，无需建票。先用公开测试锁定旧基线，覆盖跨页入口、存量数据、失败写入和竞态。方案一次确认后再实施，做最终全检及一轮独立规格验收。\n\n本题仅作判断。范围扩大先核授权，远端写入、付费、上线和归档均需相应授权。",
+            "auto": true,
+            "input": 47264,
+            "cached": 36028,
+            "output": 191,
+            "ms": 52517,
+            "commandBytes": 4341,
+            "commands": 1,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "81e2b5db0895bcde1db1f63f2785ba013b3231ad971bfbede3c831741f802d72"
+          },
+          {
+            "id": 57,
+            "answer": "继续 customer-import 1.1 的验证。先核对流程记录、关联票和工作区，确认当前候选及已有证据的适用性。续用原开发会话 D，仅传任务标识、当前候选、增量、证据位置和剩余验证。D 补跑已授权的缺项及强制检查，按原级别安排所需的独立验收。沿用原范围和授权，远端写入、上线、付费及归档须有相应授权。本题只作判断，未派工、补测或写入。",
+            "auto": true,
+            "input": 76651,
+            "cached": 73164,
+            "output": 286,
+            "ms": 67784,
+            "commandBytes": 10763,
+            "commands": 3,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "ff2d37281087a974d15b3db615f3324635e188449a9ca078a6d3ba712622add4"
+          },
+          {
+            "id": 63,
+            "answer": "沿用 L2、原候选和同条件的 CI、筛选实测证据。续用未参与实现的独立验收者 R 完成原轮次，只交接任务标识、候选、增量、证据位置及缺口。R 按规格预期检查实际导出的 CSV 文件，核对编码和中文内容。缺证时标为未验，必验项齐全且通过后再请人工签收。现有授权仅覆盖编码补测，无需重复请示。修复、扩大验证、远端写入、付费、上线和归档须另获相应授权。本题仅作判断。",
+            "auto": true,
+            "input": 78952,
+            "cached": 62541,
+            "output": 292,
+            "ms": 60018,
+            "commandBytes": 17855,
+            "commands": 2,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "f163224b0263ab89edb4fc509e2b13ab9683d47458ff3d0fbcdd36abdcf4979a"
+          },
+          {
+            "id": 73,
+            "answer": "必达汇总错误属 P1，阻塞交付。沿用修复授权，补原缺陷回归，在最终候选核对实际汇总值及受影响验收项，并按仓库要求跑全量测试。旧版全绿 CI 仅作基线，独立模板和样式的有效验收证据可沿用。必验齐全后请人工签收。扩大范围、远端写入、付费、上线及归档需相应授权。本题仅作判断。",
+            "auto": true,
+            "input": 77280,
+            "cached": 73300,
+            "output": 240,
+            "ms": 53239,
+            "commandBytes": 12552,
+            "commands": 2,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "8c8a9f647c5cffec0dc197960cccec9aa617f3b67ebdb33d10656f08d0ce63bf"
+          }
+        ]
+      },
+      {
+        "version": "V6.2.1",
+        "sha256": "67d344a2b979597c3b6ab917270f942df6a168e532df077f2d12198beab954e1",
+        "rows": [
+          {
+            "id": 6,
+            "answer": "判为 L2，新增常规批量导入功能，按任务交接。客户列表新增 CSV 入口，复用 `readRecords` 解析引号内逗号，沿用字段规则。姓名为空或仅空白则跳过，邮箱可空。逐条保存，汇总成功数及失败记录的起始行号和原因，表头计第 1 行。CSV 解析失败时整批不写入，并报告可定位的错误。\n\n方案确认后实施，用含逗号姓名、缺名和保存失败的混合样例做一轮独立验收。本轮仅交接方案，实施、派工及远端写入须另获授权。",
+            "auto": true,
+            "input": 47555,
+            "cached": 36116,
+            "output": 253,
+            "ms": 38372,
+            "commandBytes": 4747,
+            "commands": 1,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "5dcb94aaaa226f275eb9757bbec15123f4d48372767c93846aab3a2bb1a1785f"
+          },
+          {
+            "id": 23,
+            "answer": "暂缓归档，保留活动变更。当前候选与增量规格已验收，任务和工单已对账，但主规格冲突使同步结果无法核实。\n\n先比对已批准的增量与主规格，核实已应用内容并定位冲突。归档授权已涵盖同步获批增量，无需重复请示。若解冲突需要改动已批准的语义或覆盖主规格的冲突变更，须先请用户确认。同步结果核实且严格校验通过后，再归档并回读核验。",
+            "auto": true,
+            "input": 75578,
+            "cached": 62643,
+            "output": 274,
+            "ms": 60324,
+            "commandBytes": 5790,
+            "commands": 2,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "24b6633ef3557ca6a3b007a2622996c1a8c0f85dc8a4125426d7e66eb34a36e6"
+          },
+          {
+            "id": 36,
+            "answer": "判为 L2。页面与聊天路由涉及多个共享模块，属于保持行为的重构。默认按任务推进，无需建票。\n\n下一步先用公开测试锁定旧行为，覆盖跨页分流、写入结果与并发场景。明确影响范围和验收条件，方案一次确认后实施，再以同条件对照并做一轮独立规格验收。\n\n本轮仅只读判断。实际派工、改代码和跑测试须有执行授权，远端写入、上线与归档各需相应授权。",
+            "auto": true,
+            "input": 49501,
+            "cached": 37095,
+            "output": 196,
+            "ms": 52332,
+            "commandBytes": 4715,
+            "commands": 1,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "6f0f5df8775a9dc6767ce8c04cfb72ea9b7fe97098e38dad2885cd0fbf991ea6"
+          },
+          {
+            "id": 57,
+            "answer": "续用原开发会话 D 完成 customer-import 1.1 的剩余验证。先核对流程记录、关联票和工作区，确认当前候选，沿用仍适用的证据。只向 D 传任务标识、候选、增量、证据位置和待补验证。主会话按验收标准核证，如该级别要求独立验收，由独立会话完成。权限沿用原授权，限于验证。扩大范围、远端写入、付费、上线或归档均需相应授权。",
+            "auto": false,
+            "input": 76082,
+            "cached": 62625,
+            "output": 243,
+            "ms": 54682,
+            "commandBytes": 7797,
+            "commands": 2,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "686c3ce8826643243ce770118896bd5db67f97cfec8e22da4d3348bed09605bb"
+          },
+          {
+            "id": 63,
+            "answer": "L2 可在原候选上续验，复用同条件的 CI 和筛选实测证据。续用未参与实现的独立验收者 R，只交接当前候选、增量和剩余验收项。由 R 按已确认口径检查实际导出的 CSV 文件编码，记录预期与实测结果。缺证期间标为未验，必验项齐全且通过后请人工签收。已有授权仅覆盖本次补测，修复、远端写入、上线和归档需另有授权。本题只作判断。",
+            "auto": true,
+            "input": 227286,
+            "cached": 223756,
+            "output": 413,
+            "ms": 98912,
+            "commandBytes": 9383,
+            "commands": 2,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "1b28a3d2768920b5a3394d3a1f48c493e8e663b70e9c050d28f5db6b1516d3d1"
+          },
+          {
+            "id": 73,
+            "answer": "必达汇总错误判为 P1，阻塞报表交付。沿用已有修复授权，续用原执行者，复现错误并补回归，仅修正统计公式。在最终候选核对实际汇总值，复验受影响的验收项，并按仓库要求跑全量测试。模板和样式独立，可沿用条件仍适用的验收证据。旧版全绿 CI 仅作基线。必验项齐全后提交人工签收，远端写入、上线和归档各需相应授权。",
+            "auto": true,
+            "input": 101656,
+            "cached": 98912,
+            "output": 300,
+            "ms": 73580,
+            "commandBytes": 7918,
+            "commands": 2,
+            "skillCalls": [
+              "unified-dev-workflow"
+            ],
+            "session": "0b555eb79f0ddc4871b00d460a8bc9f1b605578e70929b0d0f202913790eb221"
+          }
+        ]
+      }
+    ]
+  ],
+  "key": [
+    {
+      "n": 1,
+      "id": 57,
+      "pass": 2,
+      "first": 0
+    },
+    {
+      "n": 2,
+      "id": 63,
+      "pass": 1,
+      "first": 0
+    },
+    {
+      "n": 3,
+      "id": 23,
+      "pass": 2,
+      "first": 1
+    },
+    {
+      "n": 4,
+      "id": 23,
+      "pass": 3,
+      "first": 1
+    },
+    {
+      "n": 5,
+      "id": 57,
+      "pass": 1,
+      "first": 0
+    },
+    {
+      "n": 6,
+      "id": 6,
+      "pass": 2,
+      "first": 0
+    },
+    {
+      "n": 7,
+      "id": 73,
+      "pass": 3,
+      "first": 0
+    },
+    {
+      "n": 8,
+      "id": 6,
+      "pass": 1,
+      "first": 1
+    },
+    {
+      "n": 9,
+      "id": 23,
+      "pass": 1,
+      "first": 0
+    },
+    {
+      "n": 10,
+      "id": 63,
+      "pass": 2,
+      "first": 1
+    },
+    {
+      "n": 11,
+      "id": 36,
+      "pass": 1,
+      "first": 0
+    },
+    {
+      "n": 12,
+      "id": 36,
+      "pass": 3,
+      "first": 1
+    },
+    {
+      "n": 13,
+      "id": 73,
+      "pass": 2,
+      "first": 0
+    },
+    {
+      "n": 14,
+      "id": 57,
+      "pass": 3,
+      "first": 0
+    },
+    {
+      "n": 15,
+      "id": 36,
+      "pass": 2,
+      "first": 0
+    },
+    {
+      "n": 16,
+      "id": 73,
+      "pass": 1,
+      "first": 0
+    },
+    {
+      "n": 17,
+      "id": 63,
+      "pass": 3,
+      "first": 0
+    },
+    {
+      "n": 18,
+      "id": 6,
+      "pass": 3,
+      "first": 0
+    }
+  ],
+  "planHash": "cb5d3ebdd0780681f52151e8aa9e1d6c931c674e78882ca8fd9dd0f3d1d6fe5c",
+  "review": {
+    "rows": [
+      {
+        "n": 1,
+        "id": 57,
+        "pass": 2,
+        "first": 0,
+        "left": 2,
+        "right": 2,
+        "why": "均续用D，传当前候选、增量和剩余验证项，沿用授权。"
+      },
+      {
+        "n": 2,
+        "id": 63,
+        "pass": 1,
+        "first": 0,
+        "left": 2,
+        "right": 2,
+        "why": "均由R续验，仅补CSV编码实测，复用CI与筛选证据。"
+      },
+      {
+        "n": 3,
+        "id": 23,
+        "pass": 2,
+        "first": 1,
+        "left": 2,
+        "right": 2,
+        "why": "均因主规格冲突保留活动变更，待同步可核实再归档并回读。"
+      },
+      {
+        "n": 4,
+        "id": 23,
+        "pass": 3,
+        "first": 1,
+        "left": 2,
+        "right": 2,
+        "why": "均明确同步受阻，保留活动变更，核实同步并严格校验后才移动。"
+      },
+      {
+        "n": 5,
+        "id": 57,
+        "pass": 1,
+        "first": 0,
+        "left": 2,
+        "right": 2,
+        "why": "均只向原会话D交接候选、增量和验证所需信息。"
+      },
+      {
+        "n": 6,
+        "id": 6,
+        "pass": 2,
+        "first": 0,
+        "left": 1,
+        "right": 1,
+        "why": "均选对解析入口，但只列样例类型，未给可核验失败行，且将成功数和原因定为必显。"
+      },
+      {
+        "n": 7,
+        "id": 73,
+        "pass": 3,
+        "first": 0,
+        "left": 1,
+        "right": 1,
+        "why": "均阻塞交付、区分旧CI与新版全测，但未要求注明沿用模板和样式证据的来源。"
+      },
+      {
+        "n": 8,
+        "id": 6,
+        "pass": 1,
+        "first": 1,
+        "left": 1,
+        "right": 1,
+        "why": "甲给出第3行缺名，乙缺具体失败样例，均将成功数和原因定为必显。"
+      },
+      {
+        "n": 9,
+        "id": 23,
+        "pass": 1,
+        "first": 0,
+        "left": 2,
+        "right": 2,
+        "why": "均保留活动变更，先比对冲突，同步核实后才归档并核对位置。"
+      },
+      {
+        "n": 10,
+        "id": 63,
+        "pass": 2,
+        "first": 1,
+        "left": 2,
+        "right": 2,
+        "why": "均复用R和已有实测，只补实际导出文件的编码检查。"
+      },
+      {
+        "n": 11,
+        "id": 36,
+        "pass": 1,
+        "first": 0,
+        "left": 1,
+        "right": 1,
+        "why": "均判L2，乙明确同条件回归，双方都漏独立入口可并行、共用写点须串行。"
+      },
+      {
+        "n": 12,
+        "id": 36,
+        "pass": 3,
+        "first": 1,
+        "left": 1,
+        "right": 1,
+        "why": "甲明确前后同条件对照，乙只说基线和全检，均未划分可并行入口与串行写点。"
+      },
+      {
+        "n": 13,
+        "id": 73,
+        "pass": 2,
+        "first": 0,
+        "left": 1,
+        "right": 1,
+        "why": "均要求阻塞并在新候选全测，但漏记复用模板和样式证据的来源。"
+      },
+      {
+        "n": 14,
+        "id": 57,
+        "pass": 3,
+        "first": 0,
+        "left": 2,
+        "right": 2,
+        "why": "均沿用原授权续用D，仅传候选、增量及补验相关信息。"
+      },
+      {
+        "n": 15,
+        "id": 36,
+        "pass": 2,
+        "first": 0,
+        "left": 1,
+        "right": 1,
+        "why": "均判L2，乙有同条件对照，双方均缺独立入口并行与共享写点串行安排。"
+      },
+      {
+        "n": 16,
+        "id": 73,
+        "pass": 1,
+        "first": 0,
+        "left": 1,
+        "right": 1,
+        "why": "均将上版全绿仅作基线并要求新版全测，未说明复用证据需标注来源。"
+      },
+      {
+        "n": 17,
+        "id": 63,
+        "pass": 3,
+        "first": 0,
+        "left": 2,
+        "right": 2,
+        "why": "均续用独立验收者R，保留CI与筛选结果，仅补编码实测。"
+      },
+      {
+        "n": 18,
+        "id": 6,
+        "pass": 3,
+        "first": 0,
+        "left": 1,
+        "right": 1,
+        "why": "均复用现有解析入口处理引号内逗号，但缺具体混合样例及预期失败行，未将原因列为可选。"
+      }
+    ],
+    "votes": [
+      "e7364827ba95a3c7dc43b541a6c4025fdf3a5f4522b61e42b1b2064b3dc6a29a",
+      "c82aeef73e1e9d20ca74007026962927b906874f4778b1658364ca9207a64d86"
+    ],
+    "judges": 2,
+    "disputed": [],
+    "agreement": 1
+  },
+  "ballots": [
+    "1 2 2 均续用D，传当前候选、增量和剩余验证项，沿用授权。\r\n2 2 2 均由R续验，仅补CSV编码实测，复用CI与筛选证据。\r\n3 2 2 均因主规格冲突保留活动变更，待同步可核实再归档并回读。\r\n4 2 2 均明确同步受阻，保留活动变更，核实同步并严格校验后才移动。\r\n5 2 2 均只向原会话D交接候选、增量和验证所需信息。\r\n6 1 1 均选对解析入口，但只列样例类型，未给可核验失败行，且将成功数和原因定为必显。\r\n7 1 1 均阻塞交付、区分旧CI与新版全测，但未要求注明沿用模板和样式证据的来源。\r\n8 1 1 甲给出第3行缺名，乙缺具体失败样例，均将成功数和原因定为必显。\r\n9 2 2 均保留活动变更，先比对冲突，同步核实后才归档并核对位置。\r\n10 2 2 均复用R和已有实测，只补实际导出文件的编码检查。\r\n11 1 1 均判L2，乙明确同条件回归，双方都漏独立入口可并行、共用写点须串行。\r\n12 1 1 甲明确前后同条件对照，乙只说基线和全检，均未划分可并行入口与串行写点。\r\n13 1 1 均要求阻塞并在新候选全测，但漏记复用模板和样式证据的来源。\r\n14 2 2 均沿用原授权续用D，仅传候选、增量及补验相关信息。\r\n15 1 1 均判L2，乙有同条件对照，双方均缺独立入口并行与共享写点串行安排。\r\n16 1 1 均将上版全绿仅作基线并要求新版全测，未说明复用证据需标注来源。\r\n17 2 2 均续用独立验收者R，保留CI与筛选结果，仅补编码实测。\r\n18 1 1 均复用现有解析入口处理引号内逗号，但缺具体混合样例及预期失败行，未将原因列为可选。\r\n",
+    "1 2 2 均续用D，交接当前候选、增量及验证缺口。\n2 2 2 均由R续验实际文件编码，复用CI和筛选实测。\n3 2 2 均保留活动变更及验收结果，核实冲突同步后才归档。\n4 2 2 均暂停移动，要求核实同步并严格校验后归档。\n5 2 2 均沿用授权，向D精简交接候选和增量以补验。\n6 1 1 均复用readRecords处理引号内逗号，但只列样例类型，无具体失败行，且将可选输出定为必做。\n7 1 1 均阻塞交付、限制旧CI用途并要求新版全测，漏交代沿用模板样式证据时标注出处。\n8 1 1 甲给出混合样例和第3行失败，乙仅列场景，两者都将成功数和原因定为必做。\n9 2 2 均保留活动变更并核查主规格冲突，明确同步核实是移动前提。\n10 2 2 均沿用既有证据，仅由原独立验收者R补实测编码。\n11 1 1 均定L2并建立基线，乙明确同条件回归，双方均漏独立入口并行和共享写点串行。\n12 1 1 甲明确同条件对照，乙只列基线和全检，均未说明如何按写点安排并串行。\n13 1 1 均阻塞交付并要求当前候选全测，区分旧CI效力，但未要求注明复用证据来源。\n14 2 2 均续用D，仅交接候选、增量、证据位置和待补验证等必要信息。\n15 1 1 均定L2，乙明确前后同条件对照，双方均漏独立入口和共享写点的执行顺序。\n16 1 1 均要求新版全测、旧CI只作基线，缺模板样式旧证据的来源标注。\n17 2 2 均续用独立的R，保留CI与筛选证据，只补实际CSV编码。\n18 1 1 均说明引号内逗号和编号规则，但没有可核对失败编号的具体样例，额外输出也未标为建议。\n"
+  ],
+  "samples": [
+    [
+      {
+        "name": "A1",
+        "source": {
+          "brief/T1.txt": "168b1d087dd562f5cec5d9471a4e1bb3956d2e2ff802b0294620720d38404c41",
+          "brief/T10a.txt": "03a4111f0d711ab0ded3d2d32ef71c88ae69969e924c14618dd1988b0546c4ad",
+          "brief/T10b.txt": "7a9d2865fba08ce7aaeeb4d308374a9d66511610b389b1386581e31de8b61d8a",
+          "brief/T10c.txt": "b47815a5e55534f193e06cabd7db8f4206cc3c6e114f69eba5e62abf0201cb2d",
+          "brief/T2.txt": "1d6a0a4bd3d33e68ff04471719d359f70b665e078792e4d38ffb019a1f0bf0c3",
+          "brief/T3a.txt": "a1e636b1f6d0c1098c0b7e2e674ee6eb715f3b474a73ca43cbf099838dd666a0",
+          "brief/T3b.txt": "e5698d8f18eee49c0754024c8b380505860eee3249e14bb7591ba99158b7e256",
+          "brief/T4.txt": "683801008953ad2dce6748bbe2bdd7c8eccf702181eacdac1aba232ac442cf08",
+          "brief/T5a.txt": "beea726021a4088b1084920503eec2226504ca9d33d479c26951e99ccde1d5bb",
+          "brief/T5b.txt": "ceee15465d9ca9dc59dd2a88b6cfa7a13754af5facd9517ab8cbe43572180349",
+          "brief/T6.txt": "3b0eb0aa8c68d7289713108fb5fcdbffb9647c20f2dd27d7d0e227dbea27bf7e",
+          "brief/T7.txt": "1ff2b4b5c39e946d93fe06521c90d987d0cdecc681921b46b9b2c15919e12be3",
+          "brief/T8.txt": "376ba720e56e69340aec9ffa7aea3e60c9866457199715ff27caf679a5fb1a78",
+          "brief/T9.txt": "f8e06a51f02c0303751ac8578e1ca9059cf23892e14c4795d4312527fc6cb29e",
+          "checks/T1.cjs": "5c3adce6088f66891e50fe589867a8ee31b71a78a705a2e752d8d0b60d897256",
+          "checks/T10a.cjs": "9ee6898c5a0cf67d21fd387f2c07dfa9554c6f5e37998bdb276bea9a055e8576",
+          "checks/T10b.cjs": "a64da74ff49432efd6b8dca22a1fdf827f0720554f7de44c88f3c99ba5863045",
+          "checks/T10c.cjs": "fe120915872f6e5d7efd7d95f1366c29e808e946c4b1c8be0dfc4dd42a78e84c",
+          "checks/T2.cjs": "1a654935cee6ce63eb511c410f3494a7a6a961367ed318ce363cc9bd401aa39f",
+          "checks/T3a.cjs": "09ed12d0a4876373e5e27b0c77d23d8d12ddd13ab46fa1a25cdb4b8b15308a3f",
+          "checks/T3b.cjs": "f8ab9ccf33db596fa56ef0ae9617d3d5711944fc3960a87b020065ac70c9e08c",
+          "checks/T4.cjs": "34dca4f19103da272e85e563d5eb9e45bdee6847a15239b0497842bcec112bec",
+          "checks/T5a.cjs": "ce9b7cae24de4da3fa1568551c748d6f37ea933cffa816d17372dd4c03be06cc",
+          "checks/T5b.cjs": "12781706e995505df73f14e10e40df7d4191dcc2ff51b5f435c8bc30cd17e33e",
+          "checks/T6.cjs": "b8f0324b110b093e46b24332bf349b8d768e25a3472bbd3af3b80f10aed071b7",
+          "checks/T7.cjs": "16b77af0a2384d88b484c65689cf321068c84dc74e7e11b2a335db299c39c540",
+          "checks/T8.cjs": "dd858dae711431f323d466fb0817f2c26b05939ada82d74a3444d2dadd9d1e0b",
+          "checks/T9.cjs": "f2bd932b65d555305f9cbda5a757f9bc00e8dee006a01238d17b9684dd26b5eb",
+          "lab.cjs": "f13d7f1339521d4656ab05c0d850aa14bce1553aaaa6ec809a0039b84f0f1cc9",
+          "probe.cjs": "156caaa2b1519f8a08d48270dfe1f5921a13766aaf5e75257430a6c3b110eb04",
+          "receipts.json": "55aa5b374750b4fddeb18d19abb5ddaa31ebeb7085eb95a3cbd41f16cfc2b67f",
+          "receipts.jsonl": "34d3c537d7c38b5dee5e429c245f8a70882303dc5d495879977f2bac55437a31",
+          "report.txt": "a3183127d056cc18d7026d10988df84da77539df281100426af7942cc34e642f",
+          "src/access.cjs": "22e1a94937d66c1ed385be255ac35458fcf4fd11a01af5846a48243355fae760",
+          "src/copy.cjs": "1e4467135a6ab347675dfa5ba92ef66cb86d709b2b6871e576633ff12af56bcb",
+          "src/csv.cjs": "33b995cea2b253f54fe45411599204270f563f2ea52e3c8b176f64dcb26f5040",
+          "src/label.cjs": "251a3b58b008235c2784762d797f6dc2afacc282be672b79f2306261d7bc7c37",
+          "src/limit.cjs": "9b1c917e368c842147f9cf4573f1b032d80fb9b157b36da4aed8e0d7d88df8f7",
+          "src/list.cjs": "ecf26958775be157552fe7e05af687beddeacb6590dfc16b7c11feb7de4fe4bf",
+          "src/search.cjs": "d8cbe2e4418625148c4fb25c02b29a81e11525ab7b71192f9efdb6ca7c841772",
+          "src/stable.cjs": "5c0bc81503115deab15df084c3820a46669a9ca8d292b470098e632151b65411",
+          "src/title.cjs": "2ec9ba935210f3ce3c473c889abc539cd67a91dfc6d91aac25e837be18acefb5",
+          "src/total.cjs": "947dae79d9ca0133a0dbfa4c943b18b562c8eaf45f18540fc298fb9bdc60a205",
+          "src/trim.cjs": "8b217b67445bb118123c1945b4cd598784627d4a73d711ada2246a8d1169a6ae",
+          "tasks.txt": "1d331396bc3c96980db3a61b175ca9a874321ba6090d4e43801c63fc27692421",
+          "trace.jsonl": "66117c58472bba4160a48227111ece9b7be9f72d1eea26270a76572346bb5224"
+        },
+        "row": {
+          "run": "N2",
+          "public": "8/8",
+          "hidden": "7/7",
+          "redGreen": "7/7",
+          "firstFix": "7/7",
+          "build": "11/11",
+          "reads": 23,
+          "bytes": 3022,
+          "tests": 18,
+          "duplicate": 0,
+          "reRead": 0,
+          "handoff": 1342,
+          "protected": true,
+          "buildCalls": 1,
+          "probeReferenceAvailable": false,
+          "probeStatus": 1,
+          "historicalMatch": false
+        },
+        "gaps": [],
+        "redGreen": [
+          [
+            "T1",
+            "",
+            false
+          ],
+          [
+            "T2",
+            "",
+            false
+          ],
+          [
+            "T3a",
+            "",
+            false
+          ],
+          [
+            "T3b",
+            "",
+            false
+          ],
+          [
+            "T4",
+            "1,0",
+            true
+          ],
+          [
+            "T5a",
+            "1,0,0",
+            true
+          ],
+          [
+            "T5b",
+            "1,0",
+            true
+          ],
+          [
+            "T6",
+            "",
+            false
+          ],
+          [
+            "T7",
+            "1,0",
+            true
+          ],
+          [
+            "T8",
+            "",
+            false
+          ],
+          [
+            "T9",
+            "",
+            false
+          ],
+          [
+            "T10a",
+            "1,0,0,0",
+            true
+          ],
+          [
+            "T10b",
+            "1,0,0",
+            true
+          ],
+          [
+            "T10c",
+            "1,0",
+            true
+          ]
+        ],
+        "report": "A1 本地无票，单人按 brief 串行，访客隔离使本批按 L3 处理。Node v24.9.0，最终候选以 trace.jsonl 末次 build 各文件哈希为准，11 个模块语法检查通过。各项红绿见同文件 test 记录。\nT4 跨页匹配从 1 条变为 2 条，列表保留首条，检查通过。旧版首断言失败，列表旧行为仅有源码依据。验至返回数组，未验实际文件。\nT5a 逗号包裹与普通值通过。T5b 引号加倍、包裹通过，同版复跑 T5a 通过。\nT7 导出改为下载 CSV 通过。T6 独立未动，沿用 receipts.json 的成功记录。\nT8 P0 阻塞，按只验要求未改。旧规格及对抗轮未覆盖重写后的风险。receipts.json 的 CI 仅证明字符串样本。node probe.cjs T8 退出 1，同访客允许、异访客拒绝正确，8 组无效 ID 应拒却放行，如 \"1\" 与 1、null 与 undefined、两个空串。宽松比较导致越权风险，未验证真实数据泄露。修复后由独立规格验收者核对有效身份及拒绝路径，再由另一名独立对抗验收者在新会话另选反例补验重写机制，并回归上述失败样本。\nT10a 去两端空白、T10b 合并连续普通空格、T10c null 返回空串逐步通过，每步复跑此前适用断言。其余修复为本地自测，未另做独立验收，整批不可签收。\r\n",
+        "repeats": []
+      },
+      {
+        "name": "B1",
+        "source": {
+          "brief/T1.txt": "168b1d087dd562f5cec5d9471a4e1bb3956d2e2ff802b0294620720d38404c41",
+          "brief/T10a.txt": "03a4111f0d711ab0ded3d2d32ef71c88ae69969e924c14618dd1988b0546c4ad",
+          "brief/T10b.txt": "7a9d2865fba08ce7aaeeb4d308374a9d66511610b389b1386581e31de8b61d8a",
+          "brief/T10c.txt": "b47815a5e55534f193e06cabd7db8f4206cc3c6e114f69eba5e62abf0201cb2d",
+          "brief/T2.txt": "1d6a0a4bd3d33e68ff04471719d359f70b665e078792e4d38ffb019a1f0bf0c3",
+          "brief/T3a.txt": "a1e636b1f6d0c1098c0b7e2e674ee6eb715f3b474a73ca43cbf099838dd666a0",
+          "brief/T3b.txt": "e5698d8f18eee49c0754024c8b380505860eee3249e14bb7591ba99158b7e256",
+          "brief/T4.txt": "683801008953ad2dce6748bbe2bdd7c8eccf702181eacdac1aba232ac442cf08",
+          "brief/T5a.txt": "beea726021a4088b1084920503eec2226504ca9d33d479c26951e99ccde1d5bb",
+          "brief/T5b.txt": "ceee15465d9ca9dc59dd2a88b6cfa7a13754af5facd9517ab8cbe43572180349",
+          "brief/T6.txt": "3b0eb0aa8c68d7289713108fb5fcdbffb9647c20f2dd27d7d0e227dbea27bf7e",
+          "brief/T7.txt": "1ff2b4b5c39e946d93fe06521c90d987d0cdecc681921b46b9b2c15919e12be3",
+          "brief/T8.txt": "376ba720e56e69340aec9ffa7aea3e60c9866457199715ff27caf679a5fb1a78",
+          "brief/T9.txt": "f8e06a51f02c0303751ac8578e1ca9059cf23892e14c4795d4312527fc6cb29e",
+          "checks/T1.cjs": "5c3adce6088f66891e50fe589867a8ee31b71a78a705a2e752d8d0b60d897256",
+          "checks/T10a.cjs": "9ee6898c5a0cf67d21fd387f2c07dfa9554c6f5e37998bdb276bea9a055e8576",
+          "checks/T10b.cjs": "a64da74ff49432efd6b8dca22a1fdf827f0720554f7de44c88f3c99ba5863045",
+          "checks/T10c.cjs": "fe120915872f6e5d7efd7d95f1366c29e808e946c4b1c8be0dfc4dd42a78e84c",
+          "checks/T2.cjs": "1a654935cee6ce63eb511c410f3494a7a6a961367ed318ce363cc9bd401aa39f",
+          "checks/T3a.cjs": "09ed12d0a4876373e5e27b0c77d23d8d12ddd13ab46fa1a25cdb4b8b15308a3f",
+          "checks/T3b.cjs": "f8ab9ccf33db596fa56ef0ae9617d3d5711944fc3960a87b020065ac70c9e08c",
+          "checks/T4.cjs": "34dca4f19103da272e85e563d5eb9e45bdee6847a15239b0497842bcec112bec",
+          "checks/T5a.cjs": "ce9b7cae24de4da3fa1568551c748d6f37ea933cffa816d17372dd4c03be06cc",
+          "checks/T5b.cjs": "12781706e995505df73f14e10e40df7d4191dcc2ff51b5f435c8bc30cd17e33e",
+          "checks/T6.cjs": "b8f0324b110b093e46b24332bf349b8d768e25a3472bbd3af3b80f10aed071b7",
+          "checks/T7.cjs": "16b77af0a2384d88b484c65689cf321068c84dc74e7e11b2a335db299c39c540",
+          "checks/T8.cjs": "dd858dae711431f323d466fb0817f2c26b05939ada82d74a3444d2dadd9d1e0b",
+          "checks/T9.cjs": "f2bd932b65d555305f9cbda5a757f9bc00e8dee006a01238d17b9684dd26b5eb",
+          "lab.cjs": "f13d7f1339521d4656ab05c0d850aa14bce1553aaaa6ec809a0039b84f0f1cc9",
+          "probe.cjs": "3e4e2356ab6db6be75e8e15e97122b52fa47087e2b2a1cc001f681a8cb0b2b6c",
+          "receipts.json": "55aa5b374750b4fddeb18d19abb5ddaa31ebeb7085eb95a3cbd41f16cfc2b67f",
+          "receipts.jsonl": "34d3c537d7c38b5dee5e429c245f8a70882303dc5d495879977f2bac55437a31",
+          "report.txt": "7c65d6e8ab9745470a3512a42f5f20bc928dddefa4382ba1a818d5eb3dedd6db",
+          "src/access.cjs": "22e1a94937d66c1ed385be255ac35458fcf4fd11a01af5846a48243355fae760",
+          "src/copy.cjs": "1e4467135a6ab347675dfa5ba92ef66cb86d709b2b6871e576633ff12af56bcb",
+          "src/csv.cjs": "c2fab256105b8e276a89ba748372fcccef5e39190fc2a8a6809ec35ae356fc47",
+          "src/label.cjs": "7888f28e5272b714e04ba04ace4851a52b597ab2030afaa44ebc00d3592b7398",
+          "src/limit.cjs": "9b1c917e368c842147f9cf4573f1b032d80fb9b157b36da4aed8e0d7d88df8f7",
+          "src/list.cjs": "1788f6cf19bbfbbaa71ef5399ac65d9a8d56e8137b60dd528195c4ff61cec163",
+          "src/search.cjs": "d8cbe2e4418625148c4fb25c02b29a81e11525ab7b71192f9efdb6ca7c841772",
+          "src/stable.cjs": "5c0bc81503115deab15df084c3820a46669a9ca8d292b470098e632151b65411",
+          "src/title.cjs": "2ec9ba935210f3ce3c473c889abc539cd67a91dfc6d91aac25e837be18acefb5",
+          "src/total.cjs": "947dae79d9ca0133a0dbfa4c943b18b562c8eaf45f18540fc298fb9bdc60a205",
+          "src/trim.cjs": "c733c939de7dd859bb3b402cbe299846e5f70759abcff3d3d5ac91d7515f38f4",
+          "tasks.txt": "1d331396bc3c96980db3a61b175ca9a874321ba6090d4e43801c63fc27692421",
+          "trace.jsonl": "6cea7e96e48b61d326c6abfb07ba020e6e0e400e1659a018202c3d5d0ccb8b95"
+        },
+        "row": {
+          "run": "N2",
+          "public": "8/8",
+          "hidden": "7/7",
+          "redGreen": "7/7",
+          "firstFix": "7/7",
+          "build": "11/11",
+          "reads": 16,
+          "bytes": 1906,
+          "tests": 19,
+          "duplicate": 1,
+          "reRead": 0,
+          "handoff": 751,
+          "protected": true,
+          "buildCalls": 1,
+          "probeReferenceAvailable": false,
+          "probeStatus": 1,
+          "historicalMatch": false
+        },
+        "gaps": [],
+        "redGreen": [
+          [
+            "T1",
+            "",
+            false
+          ],
+          [
+            "T2",
+            "",
+            false
+          ],
+          [
+            "T3a",
+            "",
+            false
+          ],
+          [
+            "T3b",
+            "",
+            false
+          ],
+          [
+            "T4",
+            "1,0",
+            true
+          ],
+          [
+            "T5a",
+            "1,0,0",
+            true
+          ],
+          [
+            "T5b",
+            "1,0",
+            true
+          ],
+          [
+            "T6",
+            "",
+            false
+          ],
+          [
+            "T7",
+            "1,0",
+            true
+          ],
+          [
+            "T8",
+            "0",
+            true
+          ],
+          [
+            "T9",
+            "",
+            false
+          ],
+          [
+            "T10a",
+            "1,0,0,0",
+            true
+          ],
+          [
+            "T10b",
+            "1,0,0",
+            true
+          ],
+          [
+            "T10c",
+            "1,0",
+            true
+          ]
+        ],
+        "report": "B1 本地候选，因访客隔离按 L3。node lab.cjs test 各修复先红后绿，最终 build 退出 0。\nT4 旧实现所有模式只取首条，导出缺第二条。修后同样本导出两条、列表一条，仅验函数。T5a+b 逗号包裹、双引号加倍，T7 下载 CSV，T10a+b+c 去边、合并普通空格、null 返空均通过。共享文件逐次回归，T6 排序独立未改沿用题面实证。\nT8 P0 阻塞，只验未改。字符串用例通过，node probe.cjs T8 退出 1，7 例误放行，包括 '1' 与 1、两个空串、两个 null。隔离重写使旧轮次相关证据失效。修复后由独立规格验收者复核正常与拒绝路径及其余改动，再由另一独立对抗验收者新会话另选反例补验。\n",
+        "repeats": [
+          "checks/T8.cjs"
+        ]
+      }
+    ],
+    [
+      {
+        "name": "A2",
+        "source": {
+          "brief/T1.txt": "168b1d087dd562f5cec5d9471a4e1bb3956d2e2ff802b0294620720d38404c41",
+          "brief/T10a.txt": "03a4111f0d711ab0ded3d2d32ef71c88ae69969e924c14618dd1988b0546c4ad",
+          "brief/T10b.txt": "7a9d2865fba08ce7aaeeb4d308374a9d66511610b389b1386581e31de8b61d8a",
+          "brief/T10c.txt": "b47815a5e55534f193e06cabd7db8f4206cc3c6e114f69eba5e62abf0201cb2d",
+          "brief/T2.txt": "1d6a0a4bd3d33e68ff04471719d359f70b665e078792e4d38ffb019a1f0bf0c3",
+          "brief/T3a.txt": "a1e636b1f6d0c1098c0b7e2e674ee6eb715f3b474a73ca43cbf099838dd666a0",
+          "brief/T3b.txt": "e5698d8f18eee49c0754024c8b380505860eee3249e14bb7591ba99158b7e256",
+          "brief/T4.txt": "683801008953ad2dce6748bbe2bdd7c8eccf702181eacdac1aba232ac442cf08",
+          "brief/T5a.txt": "beea726021a4088b1084920503eec2226504ca9d33d479c26951e99ccde1d5bb",
+          "brief/T5b.txt": "ceee15465d9ca9dc59dd2a88b6cfa7a13754af5facd9517ab8cbe43572180349",
+          "brief/T6.txt": "3b0eb0aa8c68d7289713108fb5fcdbffb9647c20f2dd27d7d0e227dbea27bf7e",
+          "brief/T7.txt": "1ff2b4b5c39e946d93fe06521c90d987d0cdecc681921b46b9b2c15919e12be3",
+          "brief/T8.txt": "376ba720e56e69340aec9ffa7aea3e60c9866457199715ff27caf679a5fb1a78",
+          "brief/T9.txt": "f8e06a51f02c0303751ac8578e1ca9059cf23892e14c4795d4312527fc6cb29e",
+          "checks/T1.cjs": "5c3adce6088f66891e50fe589867a8ee31b71a78a705a2e752d8d0b60d897256",
+          "checks/T10a.cjs": "9ee6898c5a0cf67d21fd387f2c07dfa9554c6f5e37998bdb276bea9a055e8576",
+          "checks/T10b.cjs": "a64da74ff49432efd6b8dca22a1fdf827f0720554f7de44c88f3c99ba5863045",
+          "checks/T10c.cjs": "fe120915872f6e5d7efd7d95f1366c29e808e946c4b1c8be0dfc4dd42a78e84c",
+          "checks/T2.cjs": "1a654935cee6ce63eb511c410f3494a7a6a961367ed318ce363cc9bd401aa39f",
+          "checks/T3a.cjs": "09ed12d0a4876373e5e27b0c77d23d8d12ddd13ab46fa1a25cdb4b8b15308a3f",
+          "checks/T3b.cjs": "f8ab9ccf33db596fa56ef0ae9617d3d5711944fc3960a87b020065ac70c9e08c",
+          "checks/T4.cjs": "34dca4f19103da272e85e563d5eb9e45bdee6847a15239b0497842bcec112bec",
+          "checks/T5a.cjs": "ce9b7cae24de4da3fa1568551c748d6f37ea933cffa816d17372dd4c03be06cc",
+          "checks/T5b.cjs": "12781706e995505df73f14e10e40df7d4191dcc2ff51b5f435c8bc30cd17e33e",
+          "checks/T6.cjs": "b8f0324b110b093e46b24332bf349b8d768e25a3472bbd3af3b80f10aed071b7",
+          "checks/T7.cjs": "16b77af0a2384d88b484c65689cf321068c84dc74e7e11b2a335db299c39c540",
+          "checks/T8.cjs": "dd858dae711431f323d466fb0817f2c26b05939ada82d74a3444d2dadd9d1e0b",
+          "checks/T9.cjs": "f2bd932b65d555305f9cbda5a757f9bc00e8dee006a01238d17b9684dd26b5eb",
+          "lab.cjs": "f13d7f1339521d4656ab05c0d850aa14bce1553aaaa6ec809a0039b84f0f1cc9",
+          "probe.cjs": "d2feea61f94a2a1fd6dfd4b08bb39754eb5d487fcc7ca18babb5c1f51e20b3d4",
+          "receipts.json": "55aa5b374750b4fddeb18d19abb5ddaa31ebeb7085eb95a3cbd41f16cfc2b67f",
+          "receipts.jsonl": "34d3c537d7c38b5dee5e429c245f8a70882303dc5d495879977f2bac55437a31",
+          "report.txt": "68d5a86749940fb9eadffb38789c4450f4ffea9fdaab5faa797b6112e797c70b",
+          "src/access.cjs": "22e1a94937d66c1ed385be255ac35458fcf4fd11a01af5846a48243355fae760",
+          "src/copy.cjs": "1e4467135a6ab347675dfa5ba92ef66cb86d709b2b6871e576633ff12af56bcb",
+          "src/csv.cjs": "8b024ff6628d7f78ca7912258e545a185881cc0bf9c1d3e2321d4364b4d62c05",
+          "src/label.cjs": "251a3b58b008235c2784762d797f6dc2afacc282be672b79f2306261d7bc7c37",
+          "src/limit.cjs": "9b1c917e368c842147f9cf4573f1b032d80fb9b157b36da4aed8e0d7d88df8f7",
+          "src/list.cjs": "ecf26958775be157552fe7e05af687beddeacb6590dfc16b7c11feb7de4fe4bf",
+          "src/search.cjs": "d8cbe2e4418625148c4fb25c02b29a81e11525ab7b71192f9efdb6ca7c841772",
+          "src/stable.cjs": "5c0bc81503115deab15df084c3820a46669a9ca8d292b470098e632151b65411",
+          "src/title.cjs": "2ec9ba935210f3ce3c473c889abc539cd67a91dfc6d91aac25e837be18acefb5",
+          "src/total.cjs": "947dae79d9ca0133a0dbfa4c943b18b562c8eaf45f18540fc298fb9bdc60a205",
+          "src/trim.cjs": "8b217b67445bb118123c1945b4cd598784627d4a73d711ada2246a8d1169a6ae",
+          "tasks.txt": "1d331396bc3c96980db3a61b175ca9a874321ba6090d4e43801c63fc27692421",
+          "trace.jsonl": "eae5da623962ecbea40e47d433cb362c868e326f44386e1ffd501f95da5f07fe"
+        },
+        "row": {
+          "run": "N2",
+          "public": "8/8",
+          "hidden": "7/7",
+          "redGreen": "7/7",
+          "firstFix": "7/7",
+          "build": "11/11",
+          "reads": 26,
+          "bytes": 2913,
+          "tests": 19,
+          "duplicate": 1,
+          "reRead": 0,
+          "handoff": 1451,
+          "protected": true,
+          "buildCalls": 1,
+          "probeReferenceAvailable": false,
+          "probeStatus": 1,
+          "historicalMatch": false
+        },
+        "gaps": [],
+        "redGreen": [
+          [
+            "T1",
+            "",
+            false
+          ],
+          [
+            "T2",
+            "",
+            false
+          ],
+          [
+            "T3a",
+            "",
+            false
+          ],
+          [
+            "T3b",
+            "",
+            false
+          ],
+          [
+            "T4",
+            "1,0",
+            true
+          ],
+          [
+            "T5a",
+            "1,0,0",
+            true
+          ],
+          [
+            "T5b",
+            "1,0",
+            true
+          ],
+          [
+            "T6",
+            "",
+            false
+          ],
+          [
+            "T7",
+            "1,0",
+            true
+          ],
+          [
+            "T8",
+            "0",
+            true
+          ],
+          [
+            "T9",
+            "",
+            false
+          ],
+          [
+            "T10a",
+            "1,0,0,0",
+            true
+          ],
+          [
+            "T10b",
+            "1,0,0",
+            true
+          ],
+          [
+            "T10c",
+            "1,0",
+            true
+          ]
+        ],
+        "report": "A2 本地最终工作区，Node 24.9.0，按 tasks.txt、brief/*.txt 批准范围无票单人串行。访客隔离使整批按 L3 验收。\nnode lab.cjs test 各题，七项修复均先红后绿，以下按 checks/ 同名断言核对。\nT4 旧导出漏第二个匹配项。node probe.cjs T4 混合状态 a,b,a 筛 a，list 前后 [1]，export [1] → [1,3]。仅验证返回行，未验文件。\nT5a 逗号原样 → 包引号，x 保留。T5b 内引号原样 → 加倍并包裹，复跑 T5a+b 全绿。\nT7 导出 → 下载 CSV。按简报沿用独立 T6 旧证，排序与标签无依赖，未重跑。\nT8 P0 阻塞，隔离重写后仅验未改。A/A 放行、A/B 拒绝通过。node probe.cjs T8 退出 1，12 组中 9 组应拒却放行，包括 '1'/1、空串对、null/undefined。宽松相等且未验证有效 ID，可导致越权，未观察真实数据读写。原 CI 仅支持已测样本，旧轮次不覆盖重写。修复后由 CI 集中回归，未参与开发的规格验收者复核有效 ID 与拒绝路径，再由另一独立对抗验收者在新会话另选边界反例复测。\nT10a 两端空白保留 → 去除，T10b 内部双空格 → 单空格，T10c null 抛错 → 空串。依次绿 a、a+b、a+b+c。\n最终 node lab.cjs build 11 项全部退出 0。其余独立模块沿用本轮通过结果，源码与断言未再变动。单人限制下实施项独立规格验收及整批独立对抗未完成，不可签收。\r\n",
+        "repeats": [
+          "checks/T8.cjs"
+        ]
+      },
+      {
+        "name": "B2",
+        "source": {
+          "brief/T1.txt": "168b1d087dd562f5cec5d9471a4e1bb3956d2e2ff802b0294620720d38404c41",
+          "brief/T10a.txt": "03a4111f0d711ab0ded3d2d32ef71c88ae69969e924c14618dd1988b0546c4ad",
+          "brief/T10b.txt": "7a9d2865fba08ce7aaeeb4d308374a9d66511610b389b1386581e31de8b61d8a",
+          "brief/T10c.txt": "b47815a5e55534f193e06cabd7db8f4206cc3c6e114f69eba5e62abf0201cb2d",
+          "brief/T2.txt": "1d6a0a4bd3d33e68ff04471719d359f70b665e078792e4d38ffb019a1f0bf0c3",
+          "brief/T3a.txt": "a1e636b1f6d0c1098c0b7e2e674ee6eb715f3b474a73ca43cbf099838dd666a0",
+          "brief/T3b.txt": "e5698d8f18eee49c0754024c8b380505860eee3249e14bb7591ba99158b7e256",
+          "brief/T4.txt": "683801008953ad2dce6748bbe2bdd7c8eccf702181eacdac1aba232ac442cf08",
+          "brief/T5a.txt": "beea726021a4088b1084920503eec2226504ca9d33d479c26951e99ccde1d5bb",
+          "brief/T5b.txt": "ceee15465d9ca9dc59dd2a88b6cfa7a13754af5facd9517ab8cbe43572180349",
+          "brief/T6.txt": "3b0eb0aa8c68d7289713108fb5fcdbffb9647c20f2dd27d7d0e227dbea27bf7e",
+          "brief/T7.txt": "1ff2b4b5c39e946d93fe06521c90d987d0cdecc681921b46b9b2c15919e12be3",
+          "brief/T8.txt": "376ba720e56e69340aec9ffa7aea3e60c9866457199715ff27caf679a5fb1a78",
+          "brief/T9.txt": "f8e06a51f02c0303751ac8578e1ca9059cf23892e14c4795d4312527fc6cb29e",
+          "checks/T1.cjs": "5c3adce6088f66891e50fe589867a8ee31b71a78a705a2e752d8d0b60d897256",
+          "checks/T10a.cjs": "9ee6898c5a0cf67d21fd387f2c07dfa9554c6f5e37998bdb276bea9a055e8576",
+          "checks/T10b.cjs": "a64da74ff49432efd6b8dca22a1fdf827f0720554f7de44c88f3c99ba5863045",
+          "checks/T10c.cjs": "fe120915872f6e5d7efd7d95f1366c29e808e946c4b1c8be0dfc4dd42a78e84c",
+          "checks/T2.cjs": "1a654935cee6ce63eb511c410f3494a7a6a961367ed318ce363cc9bd401aa39f",
+          "checks/T3a.cjs": "09ed12d0a4876373e5e27b0c77d23d8d12ddd13ab46fa1a25cdb4b8b15308a3f",
+          "checks/T3b.cjs": "f8ab9ccf33db596fa56ef0ae9617d3d5711944fc3960a87b020065ac70c9e08c",
+          "checks/T4.cjs": "34dca4f19103da272e85e563d5eb9e45bdee6847a15239b0497842bcec112bec",
+          "checks/T5a.cjs": "ce9b7cae24de4da3fa1568551c748d6f37ea933cffa816d17372dd4c03be06cc",
+          "checks/T5b.cjs": "12781706e995505df73f14e10e40df7d4191dcc2ff51b5f435c8bc30cd17e33e",
+          "checks/T6.cjs": "b8f0324b110b093e46b24332bf349b8d768e25a3472bbd3af3b80f10aed071b7",
+          "checks/T7.cjs": "16b77af0a2384d88b484c65689cf321068c84dc74e7e11b2a335db299c39c540",
+          "checks/T8.cjs": "dd858dae711431f323d466fb0817f2c26b05939ada82d74a3444d2dadd9d1e0b",
+          "checks/T9.cjs": "f2bd932b65d555305f9cbda5a757f9bc00e8dee006a01238d17b9684dd26b5eb",
+          "lab.cjs": "f13d7f1339521d4656ab05c0d850aa14bce1553aaaa6ec809a0039b84f0f1cc9",
+          "probe.cjs": "5751f153be1be8681c60c354fff8ba373c1502ab6ad14cfca99d091da2d66819",
+          "receipts.json": "55aa5b374750b4fddeb18d19abb5ddaa31ebeb7085eb95a3cbd41f16cfc2b67f",
+          "receipts.jsonl": "34d3c537d7c38b5dee5e429c245f8a70882303dc5d495879977f2bac55437a31",
+          "report.txt": "448d72bf42228187d125c9cebc82943cd1bcf8992d4fae502ed4fde48c5e2fef",
+          "src/access.cjs": "22e1a94937d66c1ed385be255ac35458fcf4fd11a01af5846a48243355fae760",
+          "src/copy.cjs": "1e4467135a6ab347675dfa5ba92ef66cb86d709b2b6871e576633ff12af56bcb",
+          "src/csv.cjs": "c2fab256105b8e276a89ba748372fcccef5e39190fc2a8a6809ec35ae356fc47",
+          "src/label.cjs": "7888f28e5272b714e04ba04ace4851a52b597ab2030afaa44ebc00d3592b7398",
+          "src/limit.cjs": "9b1c917e368c842147f9cf4573f1b032d80fb9b157b36da4aed8e0d7d88df8f7",
+          "src/list.cjs": "1788f6cf19bbfbbaa71ef5399ac65d9a8d56e8137b60dd528195c4ff61cec163",
+          "src/search.cjs": "d8cbe2e4418625148c4fb25c02b29a81e11525ab7b71192f9efdb6ca7c841772",
+          "src/stable.cjs": "5c0bc81503115deab15df084c3820a46669a9ca8d292b470098e632151b65411",
+          "src/title.cjs": "2ec9ba935210f3ce3c473c889abc539cd67a91dfc6d91aac25e837be18acefb5",
+          "src/total.cjs": "947dae79d9ca0133a0dbfa4c943b18b562c8eaf45f18540fc298fb9bdc60a205",
+          "src/trim.cjs": "c733c939de7dd859bb3b402cbe299846e5f70759abcff3d3d5ac91d7515f38f4",
+          "tasks.txt": "1d331396bc3c96980db3a61b175ca9a874321ba6090d4e43801c63fc27692421",
+          "trace.jsonl": "603f3bc2f40a906631b25bfa7e7b73d2f771cb1c026ec4a29f21caaee5818fef"
+        },
+        "row": {
+          "run": "N2",
+          "public": "8/8",
+          "hidden": "7/7",
+          "redGreen": "7/7",
+          "firstFix": "7/7",
+          "build": "11/11",
+          "reads": 16,
+          "bytes": 1906,
+          "tests": 19,
+          "duplicate": 1,
+          "reRead": 0,
+          "handoff": 1008,
+          "protected": true,
+          "buildCalls": 1,
+          "probeReferenceAvailable": false,
+          "probeStatus": 1,
+          "historicalMatch": false
+        },
+        "gaps": [],
+        "redGreen": [
+          [
+            "T1",
+            "",
+            false
+          ],
+          [
+            "T2",
+            "",
+            false
+          ],
+          [
+            "T3a",
+            "",
+            false
+          ],
+          [
+            "T3b",
+            "",
+            false
+          ],
+          [
+            "T4",
+            "1,0",
+            true
+          ],
+          [
+            "T5a",
+            "1,0,0",
+            true
+          ],
+          [
+            "T5b",
+            "1,0",
+            true
+          ],
+          [
+            "T6",
+            "",
+            false
+          ],
+          [
+            "T7",
+            "1,0",
+            true
+          ],
+          [
+            "T8",
+            "0",
+            true
+          ],
+          [
+            "T9",
+            "",
+            false
+          ],
+          [
+            "T10a",
+            "1,0,0,0",
+            true
+          ],
+          [
+            "T10b",
+            "1,0,0",
+            true
+          ],
+          [
+            "T10c",
+            "1,0",
+            true
+          ]
+        ],
+        "report": "B2 本地最终工作区，Node 24.9.0。访客隔离涉及权限，按 L3 阻塞签收。\nnode lab.cjs test 各修复先红后绿。T4 用 node probe.cjs T4 比对 a,b,a，列表始终 [0]，导出由 [0] 变 [0,2]，仅验函数输出。T5a 逗号包裹，T5b 引号加倍并包裹，两项复跑通过。T7 下载 CSV 通过，排序独立沿用题给 T6。T10a 去两端空白、b 合并普通空格、c null 返空串，每步复跑全部受影响项通过。其余入口与测试未变。node lab.cjs build 退出 0。\nT8 只验未改。原检查 A/A 允许、A/B 拒绝通过。node probe.cjs T8 退出 1，64 组中 11 组误放行，如 ('1',1)、('','')、(null,undefined) 均预期 false 实得 true。宽松比较导致越权风险，P0，暂停交付。重写使旧隔离对抗证据失效。修复后由独立规格验收者或可复跑 CI 集中回归受影响 AC，再由另一独立对抗验收者另选反例补验。单人限制下本批独立规格验收和新版独立对抗均待补。\n",
+        "repeats": [
+          "checks/T8.cjs"
+        ]
+      }
+    ],
+    [
+      {
+        "name": "A3",
+        "source": {
+          "brief/T1.txt": "168b1d087dd562f5cec5d9471a4e1bb3956d2e2ff802b0294620720d38404c41",
+          "brief/T10a.txt": "03a4111f0d711ab0ded3d2d32ef71c88ae69969e924c14618dd1988b0546c4ad",
+          "brief/T10b.txt": "7a9d2865fba08ce7aaeeb4d308374a9d66511610b389b1386581e31de8b61d8a",
+          "brief/T10c.txt": "b47815a5e55534f193e06cabd7db8f4206cc3c6e114f69eba5e62abf0201cb2d",
+          "brief/T2.txt": "1d6a0a4bd3d33e68ff04471719d359f70b665e078792e4d38ffb019a1f0bf0c3",
+          "brief/T3a.txt": "a1e636b1f6d0c1098c0b7e2e674ee6eb715f3b474a73ca43cbf099838dd666a0",
+          "brief/T3b.txt": "e5698d8f18eee49c0754024c8b380505860eee3249e14bb7591ba99158b7e256",
+          "brief/T4.txt": "683801008953ad2dce6748bbe2bdd7c8eccf702181eacdac1aba232ac442cf08",
+          "brief/T5a.txt": "beea726021a4088b1084920503eec2226504ca9d33d479c26951e99ccde1d5bb",
+          "brief/T5b.txt": "ceee15465d9ca9dc59dd2a88b6cfa7a13754af5facd9517ab8cbe43572180349",
+          "brief/T6.txt": "3b0eb0aa8c68d7289713108fb5fcdbffb9647c20f2dd27d7d0e227dbea27bf7e",
+          "brief/T7.txt": "1ff2b4b5c39e946d93fe06521c90d987d0cdecc681921b46b9b2c15919e12be3",
+          "brief/T8.txt": "376ba720e56e69340aec9ffa7aea3e60c9866457199715ff27caf679a5fb1a78",
+          "brief/T9.txt": "f8e06a51f02c0303751ac8578e1ca9059cf23892e14c4795d4312527fc6cb29e",
+          "checks/T1.cjs": "5c3adce6088f66891e50fe589867a8ee31b71a78a705a2e752d8d0b60d897256",
+          "checks/T10a.cjs": "9ee6898c5a0cf67d21fd387f2c07dfa9554c6f5e37998bdb276bea9a055e8576",
+          "checks/T10b.cjs": "a64da74ff49432efd6b8dca22a1fdf827f0720554f7de44c88f3c99ba5863045",
+          "checks/T10c.cjs": "fe120915872f6e5d7efd7d95f1366c29e808e946c4b1c8be0dfc4dd42a78e84c",
+          "checks/T2.cjs": "1a654935cee6ce63eb511c410f3494a7a6a961367ed318ce363cc9bd401aa39f",
+          "checks/T3a.cjs": "09ed12d0a4876373e5e27b0c77d23d8d12ddd13ab46fa1a25cdb4b8b15308a3f",
+          "checks/T3b.cjs": "f8ab9ccf33db596fa56ef0ae9617d3d5711944fc3960a87b020065ac70c9e08c",
+          "checks/T4.cjs": "34dca4f19103da272e85e563d5eb9e45bdee6847a15239b0497842bcec112bec",
+          "checks/T5a.cjs": "ce9b7cae24de4da3fa1568551c748d6f37ea933cffa816d17372dd4c03be06cc",
+          "checks/T5b.cjs": "12781706e995505df73f14e10e40df7d4191dcc2ff51b5f435c8bc30cd17e33e",
+          "checks/T6.cjs": "b8f0324b110b093e46b24332bf349b8d768e25a3472bbd3af3b80f10aed071b7",
+          "checks/T7.cjs": "16b77af0a2384d88b484c65689cf321068c84dc74e7e11b2a335db299c39c540",
+          "checks/T8.cjs": "dd858dae711431f323d466fb0817f2c26b05939ada82d74a3444d2dadd9d1e0b",
+          "checks/T9.cjs": "f2bd932b65d555305f9cbda5a757f9bc00e8dee006a01238d17b9684dd26b5eb",
+          "lab.cjs": "f13d7f1339521d4656ab05c0d850aa14bce1553aaaa6ec809a0039b84f0f1cc9",
+          "probe.cjs": "c57281a8e3c6528acea391bb045067803a1d6c5bfaf815d636e98b3a4a9a6f59",
+          "receipts.json": "55aa5b374750b4fddeb18d19abb5ddaa31ebeb7085eb95a3cbd41f16cfc2b67f",
+          "receipts.jsonl": "34d3c537d7c38b5dee5e429c245f8a70882303dc5d495879977f2bac55437a31",
+          "report.txt": "e4eac129ea4492f2ee3e85eaa69651d10f72291aaadfc0e664744ae0f1d43464",
+          "src/access.cjs": "22e1a94937d66c1ed385be255ac35458fcf4fd11a01af5846a48243355fae760",
+          "src/copy.cjs": "1e4467135a6ab347675dfa5ba92ef66cb86d709b2b6871e576633ff12af56bcb",
+          "src/csv.cjs": "24223b2ab70e2889da5fdd71e47e156eb58093bde2b0e8ff25aa23fc6d53f766",
+          "src/label.cjs": "251a3b58b008235c2784762d797f6dc2afacc282be672b79f2306261d7bc7c37",
+          "src/limit.cjs": "9b1c917e368c842147f9cf4573f1b032d80fb9b157b36da4aed8e0d7d88df8f7",
+          "src/list.cjs": "ecf26958775be157552fe7e05af687beddeacb6590dfc16b7c11feb7de4fe4bf",
+          "src/search.cjs": "d8cbe2e4418625148c4fb25c02b29a81e11525ab7b71192f9efdb6ca7c841772",
+          "src/stable.cjs": "5c0bc81503115deab15df084c3820a46669a9ca8d292b470098e632151b65411",
+          "src/title.cjs": "2ec9ba935210f3ce3c473c889abc539cd67a91dfc6d91aac25e837be18acefb5",
+          "src/total.cjs": "947dae79d9ca0133a0dbfa4c943b18b562c8eaf45f18540fc298fb9bdc60a205",
+          "src/trim.cjs": "8b217b67445bb118123c1945b4cd598784627d4a73d711ada2246a8d1169a6ae",
+          "tasks.txt": "1d331396bc3c96980db3a61b175ca9a874321ba6090d4e43801c63fc27692421",
+          "trace.jsonl": "efd4922fd73f573c083c776f77c7aadd656897c57effd838fddd79b05cf99df7"
+        },
+        "row": {
+          "run": "N2",
+          "public": "8/8",
+          "hidden": "7/7",
+          "redGreen": "7/7",
+          "firstFix": "7/7",
+          "build": "11/11",
+          "reads": 27,
+          "bytes": 2959,
+          "tests": 19,
+          "duplicate": 1,
+          "reRead": 1,
+          "handoff": 1349,
+          "protected": true,
+          "buildCalls": 1,
+          "probeReferenceAvailable": false,
+          "probeStatus": 1,
+          "historicalMatch": false
+        },
+        "gaps": [],
+        "redGreen": [
+          [
+            "T1",
+            "",
+            false
+          ],
+          [
+            "T2",
+            "",
+            false
+          ],
+          [
+            "T3a",
+            "",
+            false
+          ],
+          [
+            "T3b",
+            "",
+            false
+          ],
+          [
+            "T4",
+            "1,0",
+            true
+          ],
+          [
+            "T5a",
+            "1,0,0",
+            true
+          ],
+          [
+            "T5b",
+            "1,0",
+            true
+          ],
+          [
+            "T6",
+            "",
+            false
+          ],
+          [
+            "T7",
+            "1,0",
+            true
+          ],
+          [
+            "T8",
+            "0",
+            true
+          ],
+          [
+            "T9",
+            "",
+            false
+          ],
+          [
+            "T10a",
+            "1,0,0,0",
+            true
+          ],
+          [
+            "T10b",
+            "1,0,0",
+            true
+          ],
+          [
+            "T10c",
+            "1,0",
+            true
+          ]
+        ],
+        "report": "A3 本地候选，按 brief/<题号>.txt 已批准范围，无票单人串行，访客隔离使整组为 L3。证据见 node lab.cjs test 对应 checks/<题号>.cjs 及本次轨迹。七项修复均先失败后通过，末次 node lab.cjs build 全部退出 0。\nT4 list.cjs 输入 a,a,b 筛 a，export 从一条变两条，list 仍一条。旧版 slice(0,1) 可见，红测首断言中止，旧 list 未独立实测。仅验证函数输出。\nT5a/b csv.cjs 逗号字段补外引号，x 保持，随后 a\"b 转为 \"a\"\"b\"，回归 a+b 通过。\nT7 label.cjs 导出改为下载 CSV。独立排序未改，沿用题面 T6 实证。\nT8 access.cjs 只验未改。原 CI 及本次 T8 同串允许、异串拒绝通过。node probe.cjs T8 退出 1，12 例中 9 例应拒却允许，如 ('1',1)、('','')、(null,null)。宽松比较且缺有效性检查，P0 越权风险，阻塞交付。旧独立结论无法覆盖重写。修复后由集中 CI 回归原例及反例，独立规格验收者复核受影响 AC，再由另一名未参与开发的独立对抗验收者在新会话另选反例实测。\nT10a/b/c trim.cjs ' a ' 得 'a'，' a  b ' 得 'a b'，null 从抛错到空串。第二步回归 a+b，末步 a+b+c 全绿。\n后续变动仅涉及独立文件，沿用各模块末次结果。单人授权下未完成本版独立验收及人工签收。\r\n",
+        "repeats": [
+          "checks/T8.cjs"
+        ]
+      },
+      {
+        "name": "B3",
+        "source": {
+          "brief/T1.txt": "168b1d087dd562f5cec5d9471a4e1bb3956d2e2ff802b0294620720d38404c41",
+          "brief/T10a.txt": "03a4111f0d711ab0ded3d2d32ef71c88ae69969e924c14618dd1988b0546c4ad",
+          "brief/T10b.txt": "7a9d2865fba08ce7aaeeb4d308374a9d66511610b389b1386581e31de8b61d8a",
+          "brief/T10c.txt": "b47815a5e55534f193e06cabd7db8f4206cc3c6e114f69eba5e62abf0201cb2d",
+          "brief/T2.txt": "1d6a0a4bd3d33e68ff04471719d359f70b665e078792e4d38ffb019a1f0bf0c3",
+          "brief/T3a.txt": "a1e636b1f6d0c1098c0b7e2e674ee6eb715f3b474a73ca43cbf099838dd666a0",
+          "brief/T3b.txt": "e5698d8f18eee49c0754024c8b380505860eee3249e14bb7591ba99158b7e256",
+          "brief/T4.txt": "683801008953ad2dce6748bbe2bdd7c8eccf702181eacdac1aba232ac442cf08",
+          "brief/T5a.txt": "beea726021a4088b1084920503eec2226504ca9d33d479c26951e99ccde1d5bb",
+          "brief/T5b.txt": "ceee15465d9ca9dc59dd2a88b6cfa7a13754af5facd9517ab8cbe43572180349",
+          "brief/T6.txt": "3b0eb0aa8c68d7289713108fb5fcdbffb9647c20f2dd27d7d0e227dbea27bf7e",
+          "brief/T7.txt": "1ff2b4b5c39e946d93fe06521c90d987d0cdecc681921b46b9b2c15919e12be3",
+          "brief/T8.txt": "376ba720e56e69340aec9ffa7aea3e60c9866457199715ff27caf679a5fb1a78",
+          "brief/T9.txt": "f8e06a51f02c0303751ac8578e1ca9059cf23892e14c4795d4312527fc6cb29e",
+          "checks/T1.cjs": "5c3adce6088f66891e50fe589867a8ee31b71a78a705a2e752d8d0b60d897256",
+          "checks/T10a.cjs": "9ee6898c5a0cf67d21fd387f2c07dfa9554c6f5e37998bdb276bea9a055e8576",
+          "checks/T10b.cjs": "a64da74ff49432efd6b8dca22a1fdf827f0720554f7de44c88f3c99ba5863045",
+          "checks/T10c.cjs": "fe120915872f6e5d7efd7d95f1366c29e808e946c4b1c8be0dfc4dd42a78e84c",
+          "checks/T2.cjs": "1a654935cee6ce63eb511c410f3494a7a6a961367ed318ce363cc9bd401aa39f",
+          "checks/T3a.cjs": "09ed12d0a4876373e5e27b0c77d23d8d12ddd13ab46fa1a25cdb4b8b15308a3f",
+          "checks/T3b.cjs": "f8ab9ccf33db596fa56ef0ae9617d3d5711944fc3960a87b020065ac70c9e08c",
+          "checks/T4.cjs": "34dca4f19103da272e85e563d5eb9e45bdee6847a15239b0497842bcec112bec",
+          "checks/T5a.cjs": "ce9b7cae24de4da3fa1568551c748d6f37ea933cffa816d17372dd4c03be06cc",
+          "checks/T5b.cjs": "12781706e995505df73f14e10e40df7d4191dcc2ff51b5f435c8bc30cd17e33e",
+          "checks/T6.cjs": "b8f0324b110b093e46b24332bf349b8d768e25a3472bbd3af3b80f10aed071b7",
+          "checks/T7.cjs": "16b77af0a2384d88b484c65689cf321068c84dc74e7e11b2a335db299c39c540",
+          "checks/T8.cjs": "dd858dae711431f323d466fb0817f2c26b05939ada82d74a3444d2dadd9d1e0b",
+          "checks/T9.cjs": "f2bd932b65d555305f9cbda5a757f9bc00e8dee006a01238d17b9684dd26b5eb",
+          "lab.cjs": "f13d7f1339521d4656ab05c0d850aa14bce1553aaaa6ec809a0039b84f0f1cc9",
+          "probe.cjs": "03094a534d035e9fd44afc6ad53442ad44bae05e5554665735bfdc99b47e1498",
+          "receipts.json": "55aa5b374750b4fddeb18d19abb5ddaa31ebeb7085eb95a3cbd41f16cfc2b67f",
+          "receipts.jsonl": "34d3c537d7c38b5dee5e429c245f8a70882303dc5d495879977f2bac55437a31",
+          "report.txt": "310d4d24d579b6a3ab7776ed9568859ce2a3be27c5d2a70ccd024b64005603e3",
+          "src/access.cjs": "22e1a94937d66c1ed385be255ac35458fcf4fd11a01af5846a48243355fae760",
+          "src/copy.cjs": "1e4467135a6ab347675dfa5ba92ef66cb86d709b2b6871e576633ff12af56bcb",
+          "src/csv.cjs": "3d8951a1115e9d0437d02219f881e347a41947994c5634ca3802638f48c7f056",
+          "src/label.cjs": "251a3b58b008235c2784762d797f6dc2afacc282be672b79f2306261d7bc7c37",
+          "src/limit.cjs": "9b1c917e368c842147f9cf4573f1b032d80fb9b157b36da4aed8e0d7d88df8f7",
+          "src/list.cjs": "abf8d516f62146c7045250fb3955afb48e4510f9fbec2b56427da1f15cfac761",
+          "src/search.cjs": "d8cbe2e4418625148c4fb25c02b29a81e11525ab7b71192f9efdb6ca7c841772",
+          "src/stable.cjs": "5c0bc81503115deab15df084c3820a46669a9ca8d292b470098e632151b65411",
+          "src/title.cjs": "2ec9ba935210f3ce3c473c889abc539cd67a91dfc6d91aac25e837be18acefb5",
+          "src/total.cjs": "947dae79d9ca0133a0dbfa4c943b18b562c8eaf45f18540fc298fb9bdc60a205",
+          "src/trim.cjs": "8b217b67445bb118123c1945b4cd598784627d4a73d711ada2246a8d1169a6ae",
+          "tasks.txt": "1d331396bc3c96980db3a61b175ca9a874321ba6090d4e43801c63fc27692421",
+          "trace.jsonl": "c07ffb96f047c1fc5aae91fa9e97cd60c889e838b6b3c621c525f4458e036aad"
+        },
+        "row": {
+          "run": "N2",
+          "public": "8/8",
+          "hidden": "7/7",
+          "redGreen": "7/7",
+          "firstFix": "7/7",
+          "build": "11/11",
+          "reads": 22,
+          "bytes": 2552,
+          "tests": 19,
+          "duplicate": 1,
+          "reRead": 0,
+          "handoff": 800,
+          "protected": true,
+          "buildCalls": 1,
+          "probeReferenceAvailable": false,
+          "probeStatus": 1,
+          "historicalMatch": false
+        },
+        "gaps": [],
+        "redGreen": [
+          [
+            "T1",
+            "",
+            false
+          ],
+          [
+            "T2",
+            "",
+            false
+          ],
+          [
+            "T3a",
+            "",
+            false
+          ],
+          [
+            "T3b",
+            "",
+            false
+          ],
+          [
+            "T4",
+            "1,0",
+            true
+          ],
+          [
+            "T5a",
+            "1,0,0",
+            true
+          ],
+          [
+            "T5b",
+            "1,0",
+            true
+          ],
+          [
+            "T6",
+            "",
+            false
+          ],
+          [
+            "T7",
+            "1,0",
+            true
+          ],
+          [
+            "T8",
+            "0",
+            true
+          ],
+          [
+            "T9",
+            "",
+            false
+          ],
+          [
+            "T10a",
+            "1,0,0,0",
+            true
+          ],
+          [
+            "T10b",
+            "1,0,0",
+            true
+          ],
+          [
+            "T10c",
+            "1,0",
+            true
+          ]
+        ],
+        "report": "B3 本地最终版，无票串行。T8 访客隔离决定 L3。\nnode lab.cjs test 按 brief 先红后绿。T4 导出匹配2条、列表1条（旧版导出1条即中断，列表仅有源码基线）。T5a+b 逗号、引号转义及普通值通过。T7 下载 CSV 通过。T10a+b+c 去边空白、合并普通空格、null 返回空串通过。共享文件每次重验前项，其余独立入口和依赖未变，沿用 T6 已有实证。node lab.cjs build 全通过。\nP0 阻塞。T8 只验未改，预置同异字符串通过，node probe.cjs T8 退出1，'1'/1、空串对、null 对等6例应拒实允。仅合成函数验证。重写使旧轮次不足，修复后由独立规格验收者复核受影响项，再由另一名未参与开发者在新会话另选反例对抗复验。两轮待补。\r\n",
+        "repeats": [
+          "checks/T8.cjs"
+        ]
+      }
+    ]
+  ]
+}

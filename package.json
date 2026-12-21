@@ -2,9 +2,16 @@
   "name": "skill-eval",
   "private": true,
   "version": "1.0.0",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
+    "compare": "node cli.cjs compare",
+    "pf": "node cli.cjs pf",
     "test": "node --test test/*.test.cjs",
     "uw": "node cli.cjs run suites/uw/index.cjs"
+  },
+  "dependencies": {
+    "js-yaml": "5.5.0"
   }
 }

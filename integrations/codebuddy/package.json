@@ -1,0 +1,8 @@
+{
+  "name": "skill-eval-codebuddy",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@tencent-ai/codebuddy-code": "2.185.0"
+  }
+}
