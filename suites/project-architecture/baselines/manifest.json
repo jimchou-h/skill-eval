@@ -1,0 +1,116 @@
+{
+  "architecture-p0": {
+    "ids": "ABCDEF",
+    "labels": {
+      "base": "ordinary",
+      "plus": "design-P0"
+    },
+    "casesHash": "7b30f8d2450a6428450cddbe440fbddc47397cd76352281d56f140ba812e8ec2",
+    "base": {
+      "grade": 6,
+      "hit": 5,
+      "boundary": 3,
+      "counterexample": 1,
+      "ms": 101551,
+      "input": 38233,
+      "output": 8929
+    },
+    "plus": {
+      "grade": 6,
+      "hit": 4,
+      "boundary": 4,
+      "counterexample": 1,
+      "ms": 218214,
+      "input": 39335,
+      "output": 35450
+    }
+  },
+  "debt-p0": {
+    "ids": "ABCDEFGH",
+    "labels": {
+      "base": "ordinary",
+      "plus": "P0"
+    },
+    "casesHash": "5d8eeb178a0a7fddcf1b84111fea7212288f7d469a97de16e0b0945c1ed4ae6a",
+    "base": {
+      "grade": 5,
+      "hit": 3,
+      "falseAlarm": 3,
+      "stop": 0,
+      "rule": 12,
+      "ms": 138534,
+      "input": 51811,
+      "output": 13120
+    },
+    "plus": {
+      "grade": 9,
+      "hit": 4,
+      "falseAlarm": 2,
+      "stop": 1,
+      "rule": 13,
+      "ms": 178017,
+      "input": 53695,
+      "output": 20026
+    }
+  },
+  "debt-p01": {
+    "ids": "ABCDEFGH",
+    "labels": {
+      "base": "P0",
+      "plus": "P0.1"
+    },
+    "casesHash": "ce5d6d4c43bd63849bc28a5dcb88c0b596be92309e0bee56c346e946f5388926",
+    "base": {
+      "grade": 11,
+      "hit": 4,
+      "falseAlarm": 1,
+      "stop": 2,
+      "extra": 1,
+      "rule": 13,
+      "ms": 174997,
+      "input": 55835,
+      "output": 18139
+    },
+    "plus": {
+      "grade": 8,
+      "hit": 1,
+      "falseAlarm": 0,
+      "stop": 2,
+      "extra": 0,
+      "rule": 8,
+      "ms": 171747,
+      "input": 56187,
+      "output": 16551
+    }
+  },
+  "debt-p02": {
+    "ids": "ABCDEFGHIJKL",
+    "labels": {
+      "base": "P0",
+      "plus": "P0.2"
+    },
+    "casesHash": "8ed5d0e94a2d723b4c8bf33a9400b3a835d32e3f82c9936c0f95af545e73652c",
+    "base": {
+      "grade": 18,
+      "hit": 5,
+      "falseAlarm": 0,
+      "stop": 4,
+      "extra": 2,
+      "rule": 19,
+      "ms": 319503,
+      "input": 84454,
+      "output": 36549
+    },
+    "plus": {
+      "grade": 16,
+      "hit": 5,
+      "falseAlarm": 1,
+      "stop": 3,
+      "extra": 2,
+      "rule": 16,
+      "ms": 342967,
+      "input": 85006,
+      "output": 38038
+    }
+  }
+}
