@@ -6,12 +6,9 @@ const root = path.resolve(__dirname, '..');
 const archive = path.join(root, 'suites/skill-eval/baselines');
 const { frozen } = f.json(path.join(archive, 'manifest.json'));
 
-// Keep the original v2 path for check, replay and older CLI users.
 module.exports = function frozenSkill(version) {
   assert(['v1', 'v2'].includes(version));
-  const file = version === 'v2'
-    ? path.join(root, 'skills/skill-eval/SKILL.md')
-    : path.join(archive, 'v1.md');
+  const file = path.join(archive, version + '.md');
   assert.equal(f.hash(file), frozen[version + '.md'], '快照校验失败');
   const marker = '评测仓库相对本文件所在目录为 `../..`。';
   const source = f.read(file);

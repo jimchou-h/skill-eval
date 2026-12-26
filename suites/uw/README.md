@@ -1,5 +1,7 @@
 # UW 候选版本与历史复核
 
+[版本题库与回归基线](regression/README.md)收录 V6.3 至 V6.9.2 的题库与历史成绩。当前基线为 [V6.9.2 的 15 题实测样本](regression/V6.9.2/cases.json)，[完整题库](regression/V6.9.2/test-prompts.json)共 110 题。
+
 [V6.3](candidates/V6.3/SKILL.md) 是发布时的回归快照。日常 UW 由 agent-devkit 维护，评测时按需导入新快照，保留原版字节。experiments 中的候选只代表当时的实验。test 下已公开的 UW 标注样例用于回归，不能作为后续独立盲测数据。
 
 [V6.2.1-external](candidates/V6.2.1-external/SKILL.md) 基于 V6.2.1，将外部验证交给用户和项目约定，保留原有分级验收。历史版本和冻结回放不变。独立评测的可选扩展见[留出评测接入建议](../../docs/holdout-assessment.md)。

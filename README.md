@@ -1,10 +1,18 @@
 # Skill Eval
 
+[自动归档与回归基线](docs/commands.md#自动归档与回归基线)按技能和版本保留每次评测。使用 `node cli.cjs archive list <技能名>` 查看历史。生成的答卷默认仅保存在本地。
+
 [快速开始](#第一次评分) · [命令参考](docs/commands.md) · [Agent DevKit](https://github.com/jimchou-h/agent-devkit) · [MIT](LICENSE)
 
 改了一版 Skill，怎么知道它有没有变好？Skill Eval 用同一组任务比较两个版本，帮你找出**哪些题退步了、交付一次要多久、用了多少 Token**。
 
 可以直接用已有答卷离线评分，也可以接入模型采集新答卷。先跑下面的示例，无需模型账号。
+
+## 在新会话评测 UW
+
+安装[当前入口](skills/skill-eval/SKILL.md)后，直接说“评测一下 UW”。先核对版本、题库和回归基线，再确认题数、模型及外发范围。仅查看方案不调用评测模型。
+
+[UW V6.9.2](suites/uw/regression/README.md) 收录 110 道题，当前固定样本为 15 题，13 题通过、2 题部分通过。离线查看方案可运行 `node cli.cjs --stdout propose "<UW 目录>"`。
 
 ## 第一次评分
 
@@ -71,7 +79,7 @@ node cli.cjs compare uw V6.2.1 V6.2.2
 
 ### 在 Codex 里用自然语言发起评测
 
-日常入口由配套仓库 `agent-devkit` 维护。把两个仓库放在同一父目录，在本仓库先装好依赖，再到 DevKit 执行 `npm run doctor` 和 `npm run install:skills`。分开放置时，先在评测仓库根目录用 PowerShell 执行 `$env:SKILL_EVAL_HOME = (Get-Location).Path`，再从同一终端切换目录。
+本仓库维护[日常入口](skills/skill-eval/SKILL.md)。运行 `node scripts/install-skill.cjs --current` 可单独安装，也可通过 `agent-devkit` 统一安装。把两个仓库放在同一父目录，在本仓库先装好依赖，再到 DevKit 执行 `npm run doctor` 和 `npm run install:skills`。分开放置时，先在评测仓库根目录用 PowerShell 执行 `$env:SKILL_EVAL_HOME = (Get-Location).Path`，再从同一终端切换目录。
 
 在新会话试试这句话。
 
@@ -82,9 +90,9 @@ $skill-eval 回放 UW V6.2.1 和 V6.2.2 的对比，告诉我哪些任务退步�
 <details>
 <summary>只使用本仓库，或复现旧版入口</summary>
 
-运行 `node scripts/install-skill.cjs` 安装[冻结的 v2 入口](skills/skill-eval/SKILL.md)。它绑定当前仓库，默认安装到 `~/.codex/skills/skill-eval`，支持 `CODEX_HOME`。已有不同内容时会停止。两种安装方式选一个即可。
+运行 `node scripts/install-skill.cjs` 安装[冻结的 v2 入口](suites/skill-eval/baselines/v2.md)。它绑定当前仓库，默认安装到 `~/.codex/skills/skill-eval`，支持 `CODEX_HOME`。已有不同内容时会停止。两种安装方式选一个即可。
 
-旧版可用 `node scripts/switch-skill.cjs status` 查询，使用参数 `v1` 回退或 `v2` 恢复。切换器会拒绝覆盖 DevKit 入口或本地改动。更新后请新开会话。
+旧版可用 `node scripts/switch-skill.cjs status` 查询，使用参数 `v1` 回退或 `v2` 恢复。切换器会拒绝覆盖日常入口或本地改动。更新后请新开会话。
 
 </details>
 

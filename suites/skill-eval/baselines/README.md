@@ -1,6 +1,6 @@
 # skill-eval 自评基线 v2
 
-日常入口由 agent-devkit 维护。清单中 `v2.md` 的原始字节只保留在[兼容入口](../../../skills/skill-eval/SKILL.md)，`v1.md` 仍在本目录。两个版本安装前均按原清单核验。无需把 DevKit 后续修改同步到这两份快照。
+[日常入口](../../../skills/skill-eval/SKILL.md)由本仓库维护。v1.md 和 v2.md 仅供历史回放与回滚，使用原清单校验。
 
 v2 为当前基线，v1 为上一版。这些编号仅标识 skill-eval 的入口和自评记录，独立于 npm 包版本和 UW 版本。
 
