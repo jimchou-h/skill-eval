@@ -1,0 +1,106 @@
+{
+  "baseline": "V6.9.2",
+  "versions": {
+    "V6.3": {
+      "source": "suites/uw/candidates/V6.3",
+      "count": 66,
+      "sha256": {
+        "test-prompts.json": "d8b93a59842ffdb64c43e4572dfd78c4f69f160535c2883109317508e7bb1ace"
+      }
+    },
+    "V6.4": {
+      "source": "runs/uw-65/baseline",
+      "count": 70,
+      "sha256": {
+        "test-prompts.json": "46dab2781264744cbc4b3239a424267635e9444c04f350c850a629878c0ac8c7",
+        "V6.4.paired.json": "5849e9fb3ac220ec48e3641410b7deddf0df788345f109b5a2692e9603733866"
+      }
+    },
+    "V6.5": {
+      "source": "runs/uw-65/recheck/candidate",
+      "count": 70,
+      "sha256": {
+        "test-prompts.json": "46dab2781264744cbc4b3239a424267635e9444c04f350c850a629878c0ac8c7",
+        "V6.5-draft.paired.json": "33317aa1e217321b50ef0bbe66d5f2fe0522cad0729fa418f612e26771974f8d",
+        "V6.5.paired.json": "ab8ab2919410cb2c9ebad48d8ad9f33b6e6087e61a0c9df9b5cfc85e724e7796"
+      }
+    },
+    "V6.6": {
+      "source": "runs/uw67-1798191977360/V6.6",
+      "count": 80,
+      "results": [
+        15,
+        0,
+        0
+      ],
+      "sha256": {
+        "cases.json": "02d73a66551526d3294f1f969d57bbe64514153466d34093003d01feea40c0f6",
+        "review.json": "d22f8c03769e8bfdeb680d82628ca07c76d0a998c6ce3841bec09d178bfd4774",
+        "test-prompts.json": "f766763d8654fcd066d31beb14de74d8476f6cd11c97cece60bbee058ce695de"
+      }
+    },
+    "V6.7": {
+      "source": "runs/uw68-1798211673157/V6.7",
+      "count": 88,
+      "results": [
+        14,
+        1,
+        0
+      ],
+      "sha256": {
+        "cases.json": "ead49d9297fd6c01c095558e1f9565f590fa1a042476a34cf0f35931fec38630",
+        "review.json": "0150df1ec301df2f614bb8339177c6a7c2ef24fa8b401f9d07c481f26785eebd",
+        "test-prompts.json": "6abbf25252a985cb30f047e9cf0c0896678dce608d743343207a8d0198547462"
+      }
+    },
+    "V6.8": {
+      "source": "runs/uw69-1798272810352/V6.8",
+      "count": 94,
+      "sha256": {
+        "test-prompts.json": "a33f53d7ab35a8300944f904c5240a998d7360b4b13e7beb325d93f4f16f60c7"
+      }
+    },
+    "V6.9": {
+      "source": "runs/uw691-1798273992610/V6.9",
+      "count": 100,
+      "results": [
+        11,
+        2,
+        2
+      ],
+      "sha256": {
+        "cases.json": "601d6b0865986ec12be42f658daff4aa686c38f55f861c07ef7805a21f1f320b",
+        "review.json": "fa65076e05eb49fbd4d9ce659400df2d540c1674e8c03a9ec283e0f4ef604a6f",
+        "test-prompts.json": "41e198bf0f5b6bad70aaf0dc8ccfc5468c1302c2e6fe24a8c151d061f2774178"
+      }
+    },
+    "V6.9.1": {
+      "source": "runs/uw692-1798275725998/V6.9.1",
+      "count": 104,
+      "results": [
+        14,
+        1,
+        0
+      ],
+      "sha256": {
+        "cases.json": "14066429d0572964d91a90022e1e0c812c9444e7f1d0140602b1535cb4cf0f84",
+        "review.json": "bababf0f94b415ce347503c2ccc199255a8379154f5ad4810f306044486bd692",
+        "test-prompts.json": "c99b24f3eeec6ff7c623752bc5af8fa35004fc16c13dcf87b5c08e4d113ff2a7"
+      }
+    },
+    "V6.9.2": {
+      "source": "installed/unified-dev-workflow",
+      "count": 110,
+      "results": [
+        13,
+        2,
+        0
+      ],
+      "sha256": {
+        "cases.json": "4ccb976b13119bcfb9db0e4a98699a07d6bdfbafc68e880c2e303d41e65b9f9e",
+        "review.json": "60390227516644c099ddc31ee48ead4849d2754672b95122a6aa25c42024bc8c",
+        "test-prompts.json": "f5b8e16e9f29c238ea8f2b38b4f1f2bdf11b201084960d1cbe0ecc431337dc7b"
+      }
+    }
+  }
+}

@@ -7,12 +7,16 @@ const { save, json, hash, csv, check } = files;
 const api = require('./lib/cases.cjs');
 
 const help = [
-  'node cli.cjs --stdout <check|eval|prompts|grade|p3|compare|pf plan> ...',
+  'node cli.cjs --stdout <check|propose|eval|prompts|grade|p3|compare|pf plan> ...',
+  'node cli.cjs --stdout propose <skill-dir> [count]',
   'node cli.cjs p3 calibrate | p3 measure <attempts.json>',
   'node cli.cjs compare uw <old> <new> [--live | --runs <old-dir> <new-dir> | --review <pending-dir> <votes.txt> [second.txt [tie.txt]]]',
   'node cli.cjs check <skill-dir> [siblings-dir]',
   'node cli.cjs prompts <cases.json>',
-  'node cli.cjs eval <cases.json> <answers.json>',
+  'node cli.cjs eval <cases.json> <answers.json> [--skill <skill-dir>]',
+  'node cli.cjs archive list <skill>',
+  'node cli.cjs archive review <skill> <run-id> <scores.json>',
+  'node cli.cjs archive promote <skill> <run-id>',
   'node cli.cjs pair <cases.json> <left.json> <right.json>',
   'node cli.cjs grade <pair-run-dir> <judge.txt> [...]',
   'node cli.cjs grade <pair-run-dir> --review <first.txt> <second.txt> [tie.txt]',
@@ -36,6 +40,11 @@ function dispatch(cmd, args, out) {
   const [a, b, c] = args;
   const arity = (min, max = min) => assert(args.length >= min && args.length <= max, help);
   switch (cmd) {
+    case 'propose':
+      arity(1,2);
+      return require('./lib/archive.cjs').propose(a,b);
+    case 'archive':
+      return require('./lib/archive.cjs').command(args,out);
     case 'p3':
       if (a === 'calibrate') {
         arity(1);
@@ -121,7 +130,7 @@ function main([cmd, ...args]) {
     const out = new Map();
     cmd = args.shift();
     try {
-      assert(['check','eval','prompts','grade','p3'].includes(cmd) ||
+      assert(['check','propose','eval','prompts','grade','p3'].includes(cmd) ||
         (cmd === 'compare' && args.length === 3 && args[0] === 'uw' &&
           ['V6.2 V6.2.1','V6.2.1 V6.2.2'].includes(args.slice(1).join(' '))) ||
         (cmd === 'pf' && args[0] === 'plan'), '只读模式不支持此命令');
@@ -143,8 +152,22 @@ function main([cmd, ...args]) {
   console.log(out);
   const meta = { command: cmd, node: process.version, started: new Date().toISOString() };
   try {
+    const archive = require('./lib/archive.cjs');
+    let skill;
+    if (args.at(-2) === '--skill' && (['eval','pair','grade'].includes(cmd) ||
+        (cmd === 'pf' && ['plan','import','grade','pair'].includes(args[0])))) {
+      skill = args.pop();
+      args.pop();
+    }
+    const context = archive.prepare(cmd,args,skill);
     const result = dispatch(cmd, args, out);
     assert(result && typeof result === 'object' && !result.then, '适配器必须同步返回结果对象');
+    try {
+      archive.finish(context,out,result,args);
+    } catch (error) {
+      save(out,'evaluation.json',result);
+      throw new Error('评测产物已保留，归档失败 ' + error.message, {cause:error});
+    }
     save(out, 'result.json', { ...meta, ok: true, ...result });
     if (result.ok === false) process.exitCode = 1;
     console.log(JSON.stringify(result, null, 2));

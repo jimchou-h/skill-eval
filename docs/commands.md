@@ -1,5 +1,41 @@
 # 命令参考
 
+## 评测前确认
+
+用户说“评测一下 UW”或要求评测某个 Skill 时，先离线提案，等用户确认后再调用真实模型。明确只查状态、离线检查、回放或给已有答卷评分时，直接按指定范围离线处理。已经确认过的同一方案不重复询问。单纯要求真实评测、过去批次的授权、默认选项和沉默均不视为对本次方案的确认。
+
+1. 定位实际被测目录。UW 指 unified-dev-workflow。运行 node cli.cjs --stdout propose "<技能目录>" [题数]，默认 15 题，用户指定的范围、题数和模型优先。只读核对版本、题库、历史和基线，不派工、不外发、不启动现场采集。无题库时说明缺口，提议先准备合成题或仅离线检查，不虚报题数。
+2. 简短列出技能、版本、总题数、拟抽题数、历史问题题与新增题覆盖、回归基线、模型及预计调用量。明确会把技能说明、相关参考资料及合成题面发给所选模型服务并消耗额度，结果在本地评分、对比和归档。询问“是否按此方案执行？”提供“确认执行 / 调整题数或范围 / 仅离线检查”三个选项。到这里停下等待回复。用户调整时更新提案并等待确认，取消则停止。
+3. 仅在确认后按批准范围执行。复核内容摘要、题库摘要和题号，变化时更新提案。仅做情境评测时明确要求独立作答、不实际操作项目或派工，不发送预期答案。按下文现场评测和自动归档流程处理，未自动判分的题逐题语义复核，报告问题、不可比项和用量。增加调用、变更服务或扩大外发范围前重新确认。
+
+只读提案使用 `node cli.cjs --stdout propose <skill-dir> [count]`。优先取上次失败或部分通过题、上一版本后新增题、基线题，再按题库顺序补足。实际选题以 ids 为准。此确认流程由对话入口执行，直接运行 pf live 等现场命令仍会立即采集。
+
+## 自动归档与回归基线
+
+写盘评测自动保存到 `suites/<技能名>/regression/history/<运行 ID>/`，可用环境变量 `SKILL_EVAL_SUITES` 指向另一处可信的 suites 根目录。原始运行目录仍保留。自动历史可能含私有题面、判据和答卷，默认由 Git 忽略，清理 runs 不影响归档。跨机器复用需单独备份或审核脱敏后再共享。请勿把私密材料放入可公开访问的目录。
+
+- `pf live`、`pf team` 从传入的 Skill 目录获取名称。离线 `eval`、`pair`、`pf plan` 优先使用末尾的 `--skill <目录>`，其次识别题库同目录的 SKILL.md。题库放在其他目录时建议显式指定。计划和配对保留来源，导入、重新评分和最终盲评继承它。旧计划也可用 `pf import ... --skill <目录>` 补充身份。没有可核实的 Skill 时使用 dataset- 加题库摘要单独归档。
+- 版本优先读 YAML version、metadata.version 和一级标题的 V 版本号。缺失时使用现场评测可见的 SKILL.md、PROMPT.md 及 references 直接子级 Markdown 文件的 SHA-256 组合摘要。外部脚本或工具变化需另行记录。题库单独冻结，优先保存 Skill 的 test-prompts.json，其次使用评测源题库。只有样本时仅记可获得的题目。
+- `eval`、`pf live/import/rescore/team` 保留自动结果。完成的 `grade`、`pf grade` 保存右侧候选成绩和两侧回答，`pf study` 关联的新 `pf compare` 保存逐轮语义结果。独立的检查、生成计划、待裁决、历史回放、聚合统计和只读 `--stdout` 不产生新成绩。直接调用第三方适配器、手工写文件不会触发归档。
+- 每次运行保存 manifest.json（身份、版本、计数和校验值）、bank.json（题库）、cases.json（实际样本）、review.json（回答、评分与可用的用量）、comparison.json（与基线的题库、样本和分数差异）。同版本可重复采集。只有题号、请求、背景和判据都相同才比较升降。缺测或待评分不折算成失败。不同模型或配置的结果应结合上下文解释。
+- 自动断言和语义评分各自使用首份全部已评分的记录作为初始参照。初始参照允许包含未通过项，不代表发布验收。后续不会自动覆盖，审核后用 promote 切换。UW 继续读取冻结的 V6.9.2 语义基线和 9 版历史索引，无需迁移。切换基线只影响之后生成的比较结果。
+- 文件异常或校验失败时查看 error.json。若评分已完成而归档失败，保留 evaluation.json 和原始产物。不要为重建历史直接重复调用付费模型。
+
+~~~powershell
+node cli.cjs archive list uw
+node cli.cjs archive list <skill-name>
+node cli.cjs archive review <skill-name> <run-id> <scores.json>
+node cli.cjs archive promote <skill-name> <run-id>
+node cli.cjs archive promote uw V6.9.2
+~~~
+
+从 result.json 的 archive 字段读取 skill、id、version、path 和当前基线。多轮比较使用 archives。没有自动断言时，答卷先标为 unchecked。完成语义复核之后，调用 archive review 写入关联的新记录，不更改原始答卷。scores.json 为数组，每个题号恰好一次，grade 取 pass、partial 或 fail，reason 写明依据。此命令不调用模型。
+
+~~~json
+[{"id":"1","grade":"partial","reason":"识别了冲突，但遗漏重新核对候选。"}]
+~~~
+
+
 在仓库根目录运行。首次使用见[快速上手](../README.md)。
 
 ## P3 交付评测
