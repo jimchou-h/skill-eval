@@ -72,6 +72,7 @@ node cli.cjs compare uw V6.2.1 V6.2.2
 | 采集新答卷、做盲评 | [Promptfoo + Codex SDK](integrations/promptfoo/README.md) |
 | 用 CodeBuddy CLI 比较有无 Skill 的开发结果 | [CodeBuddy 配置与示例](integrations/codebuddy/README.md) |
 | 复测评测工具本身 | [10 道任务的三轮评测](suites/skill-eval/README.md) |
+| 评测 Web 应用迁移 | [通用版 18 道场景题与门禁回归验证](suites/web-code-move-gated/README.md) |
 | 评测架构审查与技术债管理 | [12 道三模式回归题](suites/project-architecture/README.md) · [18 道历史场景与四轮基线](suites/project-architecture/baselines/README.md) |
 | 理解成本与质量门槛 | [交付成本](docs/p3.md) · [错误分级](docs/evaluation-principles.md) |
 

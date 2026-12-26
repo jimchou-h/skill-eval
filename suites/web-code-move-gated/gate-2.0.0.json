@@ -1,0 +1,41 @@
+{
+  "skill": "web-code-move-gated",
+  "version": "2.0.0",
+  "kind": "offline-script-regression",
+  "testedAt": "2026-12-26T10:56:47.639Z",
+  "node": "v24.9.0",
+  "platform": "win32",
+  "files": {
+    "references/gate.md": "94d5eeaad8ed3b31138a958c8f6d97ab25e292683374467941b8be40d5171bce",
+    "references/mapping.md": "a9ab67f75f2ba51d3264636d402b01af6ae4147684d0663ce02a56d878c728d1",
+    "references/verification.md": "1436ac75c6ca753a051601daacea16a130d34b4312e120c9169f7fa999fca131",
+    "references/vue.md": "c8507ceab56167900e99b515da9ccede102bf846117172685d04500e50fbb14c",
+    "scripts/scan-gate.mjs": "2a4aa0db78ce7122ee7a65861635c5ea20763f7e8dda99aeaad340f9b3b23a0e",
+    "SKILL.md": "7a43c97ed37a3b68e3656be3dd6a4695f9640bc41806ee3e00eea244e0e05d26",
+    "test-prompts.json": "688baa33e21e8fdc26abcacf3907f45a87a716d883b4c0fec7de9eae99608e42"
+  },
+  "testHash": "6eb0b6c748b099bbd08d129c935cd80ffe84076626515c68afa98ffe6bcc663f",
+  "modelEvaluation": null,
+  "tests": [
+    {
+      "name": "plan has no side effects, scan does not finish, complete evidence finishes",
+      "passed": true
+    },
+    {
+      "name": "scope shrink, empty scope, missing E2E and traversal fail before execution",
+      "passed": true
+    },
+    {
+      "name": "evidence must cover the exact file set and contain no pending rows",
+      "passed": true
+    },
+    {
+      "name": "zero matching or skipped tests block delivery",
+      "passed": true
+    },
+    {
+      "name": "candidate drift and old framework or package residue fail",
+      "passed": true
+    }
+  ]
+}
