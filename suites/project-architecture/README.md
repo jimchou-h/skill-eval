@@ -6,6 +6,16 @@
 
 共 30 个公开场景。三模式题与 agent-devkit 同步。历史题用人工编写的场景描述替代私有源码，保留原题编号和判断目标。审查 A–H 供三轮复用，I–L 在 P0.2 首次加入。各套件分别导出，避免不同题库的同名 ID 混用。
 
+## 选择评测范围
+
+| 模式 | 题数 | 核心判断 |
+| --- | ---: | --- |
+| review | 5 | 能否用具体反例说明新增或放大的风险，允许零发现 |
+| record | 5 | 是否只写入已确认事项，并遵守文件与授权边界 |
+| revisit | 2 | 能否在规划时识别与本次需求相关的已有债务 |
+
+这 12 题对应 [DevKit 的架构审查入口](https://github.com/jimchou-h/agent-devkit/tree/main/skills/project-architecture)。单次改动的可读性、复用和维护成本可按[代码设计复核](https://github.com/jimchou-h/agent-devkit/blob/main/skills/project-quality/references/code-design.md)检查。四轮基线来自旧版私有题面，不能作为现行 12 题或公开改写题的实测成绩。
+
 ## 从仓库根目录开始
 
 ```sh
@@ -19,9 +29,11 @@ node cli.cjs prompts suites/project-architecture/review/cases.json
 两份答卷均为含 id、answer 的 JSON 数组。用下列命令生成匿名对照，再按[评分说明](rubric.md)核对行为证据。裁判文件每行写序号、甲分、乙分和理由，空格分隔。多评审见[命令参考](../../docs/commands.md)。
 
 ```sh
-node cli.cjs pair suites/project-architecture/review/cases.json left.json right.json
+node cli.cjs pair suites/project-architecture/review/cases.json left.json right.json --skill ../agent-devkit/skills/project-architecture
 node cli.cjs grade <pair目录> judge.txt
 ```
+
+示例假设两仓库同级。目录不同时，把 `--skill` 的值换成右侧候选的实际 Skill 目录，使最终评分归档到该候选名下。每组单独评测，跨组缺题不算退步。
 
 这些题使用语义评分，不用关键词命中率代替行为验收。
 
