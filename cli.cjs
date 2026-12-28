@@ -9,6 +9,8 @@ const api = require('./lib/cases.cjs');
 const help = [
   'node cli.cjs --stdout <check|propose|eval|prompts|grade|p3|compare|pf plan> ...',
   'node cli.cjs --stdout propose <skill-dir> [count]',
+  'node cli.cjs --stdout p3 behavior --recent [--dir <logs>]',
+  'node cli.cjs p3 behavior <thread-id> [--dir <logs>] [--from <ISO>] [--to <ISO>] [--previous <run-dir>]',
   'node cli.cjs p3 calibrate | p3 measure <attempts.json>',
   'node cli.cjs compare uw <old> <new> [--live | --runs <old-dir> <new-dir> | --review <pending-dir> <votes.txt> [second.txt [tie.txt]]]',
   'node cli.cjs check <skill-dir> [siblings-dir]',
@@ -46,6 +48,7 @@ function dispatch(cmd, args, out) {
     case 'archive':
       return require('./lib/archive.cjs').command(args,out);
     case 'p3':
+      if (a === 'behavior') return require('./lib/behavior.cjs').run(args.slice(1),out);
       if (a === 'calibrate') {
         arity(1);
         return require('./suites/uw/calibration3.cjs').run();

@@ -14,6 +14,10 @@
 
 [UW V6.9.2](suites/uw/regression/README.md) 收录 110 道题，当前固定样本为 15 题，13 题通过、2 题部分通过。离线查看方案可运行 `node cli.cjs --stdout propose "<UW 目录>"`。
 
+## 离线复盘真实开发
+
+用 `node cli.cjs --stdout p3 behavior --recent` 选择 Codex 主线程，再用 `node cli.cjs p3 behavior <主线程ID> --to <交付时间ISO>` 查看各角色用量、短等待、重复调用和续办成本。只读已有日志，不消耗模型额度。详见[范围与统计口径](docs/commands.md#离线分析-codex-长任务)。
+
 ## 第一次评分
 
 准备 Node.js 24 或更高版本。在仓库根目录执行以下命令。
